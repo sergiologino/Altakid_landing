@@ -91,7 +91,7 @@ export function CTASection() {
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6">Начните заботиться о цифровом здоровье ребенка сегодня</h2>
             <p className="text-xl text-purple-100 mb-10 max-w-2xl mx-auto">
-              Скачайте AltaKid бесплатно и получите полный доступ к Premium-функциям на 3 дня.
+              Скачайте AltaKid бесплатно и получите полный доступ к Premium-функциям на 2 недели.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

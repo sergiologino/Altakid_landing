@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, Shield } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -31,8 +31,16 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         <a href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
-            <Shield className="w-6 h-6" />
+          <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg group-hover:scale-105 transition-transform">
+            <img
+              src="/favicon.svg"
+              alt="AltaKid"
+              className="w-full h-full"
+              width={40}
+              height={40}
+              loading="eager"
+              decoding="async"
+            />
           </div>
           <span className="text-2xl font-heading font-bold text-foreground tracking-tight">
             AltaKid
