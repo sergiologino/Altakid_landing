@@ -3,6 +3,7 @@ import { Menu, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { APP_RUSTORE_URL } from "@/lib/links";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -52,11 +53,13 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button variant="ghost" className="font-semibold">
-            Войти
-          </Button>
-          <Button className="rounded-full px-6 font-bold shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5">
-            Скачать бесплатно
+          <Button
+            asChild
+            className="rounded-full px-6 font-bold shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5"
+          >
+            <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">
+              Скачать бесплатно
+            </a>
           </Button>
         </div>
 
@@ -78,7 +81,11 @@ export function Navbar() {
                   {link.name}
                 </a>
               ))}
-              <Button className="w-full mt-4">Скачать бесплатно</Button>
+              <Button asChild className="w-full mt-4">
+                <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">
+                  Скачать бесплатно
+                </a>
+              </Button>
             </div>
           </SheetContent>
         </Sheet>

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Star } from "lucide-react";
 import heroImage from "@assets/generated_images/happy_mother_and_son_looking_at_phone.png";
 import parentScreen from "@assets/parent_screen_1763735332930.png";
+import { APP_RUSTORE_URL } from "@/lib/links";
 
 export function Hero() {
   return (
@@ -37,12 +38,23 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
-              <Button size="lg" className="rounded-full text-base px-8 h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-1 transition-all">
-                Попробовать бесплатно
-                <ArrowRight className="ml-2 w-5 h-5" />
+              <Button
+                asChild
+                size="lg"
+                className="rounded-full text-base px-8 h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-1 transition-all"
+              >
+                <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">
+                  Попробовать бесплатно
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </a>
               </Button>
-              <Button variant="outline" size="lg" className="rounded-full text-base h-14 border-2 hover:bg-secondary/50">
-                Как это работает
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="rounded-full text-base h-14 border-2 hover:bg-secondary/50"
+              >
+                <a href="#how-it-works">Как это работает</a>
               </Button>
             </div>
 

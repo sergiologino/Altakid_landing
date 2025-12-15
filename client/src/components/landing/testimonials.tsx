@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Star, Download, Apple, Play } from "lucide-react";
+import { Star } from "lucide-react";
+import { APP_RUSTORE_URL } from "@/lib/links";
 
 export function Testimonials() {
   const reviews = [
@@ -94,17 +95,14 @@ export function CTASection() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="h-16 px-8 rounded-xl bg-white text-primary hover:bg-gray-100 hover:scale-105 transition-all shadow-lg text-lg font-bold gap-3">
-                <div className="flex flex-col items-start leading-none">
-                  <span className="text-[10px] uppercase tracking-wider opacity-70">Доступно в</span>
-                  <span>Google Play</span>
-                </div>
-              </Button>
-              <Button size="lg" className="h-16 px-8 rounded-xl bg-white/10 backdrop-blur border border-white/20 hover:bg-white/20 transition-all text-lg font-bold gap-3">
-                <div className="flex flex-col items-start leading-none">
-                   <span className="text-[10px] uppercase tracking-wider opacity-70">Загрузить в</span>
-                   <span>App Store</span>
-                </div>
+              <Button
+                asChild
+                size="lg"
+                className="h-16 px-8 rounded-xl bg-white text-primary hover:bg-gray-100 hover:scale-105 transition-all shadow-lg text-lg font-bold"
+              >
+                <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">
+                  Скачать в RuStore
+                </a>
               </Button>
             </div>
           </motion.div>

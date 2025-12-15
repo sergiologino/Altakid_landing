@@ -1,4 +1,5 @@
 import { Shield } from "lucide-react";
+import { APP_RUSTORE_URL } from "@/lib/links";
 
 export function Footer() {
   return (
@@ -21,7 +22,7 @@ export function Footer() {
               <li><a href="#features" className="hover:text-white transition-colors">Возможности</a></li>
               <li><a href="#how-it-works" className="hover:text-white transition-colors">Как это работает</a></li>
               <li><a href="#reviews" className="hover:text-white transition-colors">Отзывы</a></li>
-              <li><a href="#download" className="hover:text-white transition-colors">Скачать</a></li>
+              <li><a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Скачать</a></li>
             </ul>
           </div>
           
@@ -29,7 +30,7 @@ export function Footer() {
             <h4 className="text-white font-bold mb-6">Поддержка</h4>
             <ul className="space-y-3">
               <li><a href="#how-it-works" className="hover:text-white transition-colors">Как начать</a></li>
-              <li><a href="#download" className="hover:text-white transition-colors">Скачать</a></li>
+              <li><a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Скачать</a></li>
               <li><a href="#features" className="hover:text-white transition-colors">Возможности</a></li>
               <li><a href="#reviews" className="hover:text-white transition-colors">Отзывы</a></li>
             </ul>
