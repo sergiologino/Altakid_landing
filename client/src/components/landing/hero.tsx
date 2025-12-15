@@ -49,11 +49,11 @@ export function Hero() {
             <div className="flex items-center gap-6 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-accent" />
-                <span>100% бесплатно 3 дня</span>
+                <span>100% базовые функции бесплатно навсегда и без рекламы</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-accent" />
-                <span>Без привязки карты</span>
+                <span>Полный Премиум 1632 руб в ГОД</span>
               </div>
             </div>
           </motion.div>
@@ -67,7 +67,9 @@ export function Hero() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-white">
               <img 
                 src={heroImage} 
-                alt="Happy parent and child" 
+                alt="Счастливые мама и ребёнок смотрят в телефон" 
+                loading="eager"
+                decoding="async"
                 className="w-full h-auto object-cover aspect-[4/3]"
               />
               
@@ -78,7 +80,13 @@ export function Hero() {
                 transition={{ delay: 0.8, duration: 0.6 }}
                 className="absolute -bottom-12 -left-6 w-48 md:w-64 rounded-[2rem] border-4 border-white shadow-2xl overflow-hidden hidden sm:block rotate-[-6deg] hover:rotate-0 transition-transform duration-500"
               >
-                 <img src={parentScreen} alt="App Interface" className="w-full h-auto" />
+                 <img
+                   src={parentScreen}
+                   alt="Интерфейс приложения AltaKid (экран родителя)"
+                   loading="lazy"
+                   decoding="async"
+                   className="w-full h-auto"
+                 />
               </motion.div>
 
               <motion.div 

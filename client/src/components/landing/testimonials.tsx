@@ -67,7 +67,7 @@ export function Testimonials() {
 
 export function CTASection() {
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section id="download" className="py-24 bg-white relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="bg-primary rounded-[3rem] p-12 md:p-20 text-center text-white shadow-2xl shadow-primary/30 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-full opacity-10">

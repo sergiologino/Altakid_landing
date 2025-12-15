@@ -10,7 +10,7 @@ export function Features() {
       id: "control",
       icon: <Clock className="w-6 h-6 text-white" />,
       title: "Контроль экранного времени",
-      description: "Установите лимиты на игры и социальные сети. Ребенок не просидит в телефоне весь день.",
+      description: "Установите ограничения на игры и социальные сети. Ребенок не просидит в телефоне весь день.",
       color: "bg-blue-500",
       image: statsScreen
     },
@@ -18,7 +18,7 @@ export function Features() {
       id: "location",
       icon: <MapPin className="w-6 h-6 text-white" />,
       title: "Где мой ребенок?",
-      description: "Отслеживайте местоположение в реальном времени и историю перемещений на карте.",
+      description: "Отслеживайте местоположение в реальном времени. История перемещений на карте уже в разработке.",
       color: "bg-green-500",
       image: locationScreen
     },
@@ -68,9 +68,9 @@ export function Features() {
                       <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
                         <div className="w-2 h-2 rounded-full bg-green-500" />
                       </div>
-                      {feature.id === "control" && ["Лимиты по дням недели", "Статистика использования", "Быстрая блокировка"][item-1]}
-                      {feature.id === "location" && ["Точная геолокация", "Безопасные зоны", "Уведомления о входе/выходе"][item-1]}
-                      {feature.id === "block" && ["Блокировка на время школы", "Белый список приложений", "Режим сна"][item-1]}
+                      {feature.id === "control" && ["Лимиты по дням недели (скоро)", "Статистика использования", "Мгновенная блокировка"][item-1]}
+                      {feature.id === "location" && ["Точная геолокация", "Безопасные зоны (скоро)", "Уведомления о входе/выходе"][item-1]}
+                      {feature.id === "block" && ["Блокировка на время школы", "Белый список необходимых приложений для безопасности", "Режим сна"][item-1]}
                     </li>
                   ))}
                 </ul>
@@ -81,7 +81,13 @@ export function Features() {
                   <div className="absolute top-0 w-full h-6 bg-gray-900 z-20 flex justify-center">
                     <div className="w-20 h-4 bg-black rounded-b-xl"></div>
                   </div>
-                  <img src={feature.image} alt={feature.title} className="w-full h-full object-cover" />
+                  <img
+                    src={feature.image}
+                    alt={feature.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 
                 {/* Decorative elements */}
@@ -104,8 +110,8 @@ export function Features() {
           </div>
           <div className="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:shadow-lg transition-shadow">
             <ShieldAlert className="w-10 h-10 text-red-500 mb-4" />
-            <h4 className="text-xl font-bold mb-2">Кнопка SOS</h4>
-            <p className="text-muted-foreground">В экстренной ситуации ребенок может мгновенно отправить сигнал тревоги родителям.</p>
+            <h4 className="text-xl font-bold mb-2">Важные функции под рукой</h4>
+            <p className="text-muted-foreground">В сложной ситуации ребенок может позвонить родителям или отправить смс, снять фото/видео, записать звук.</p>
           </div>
         </div>
       </div>
