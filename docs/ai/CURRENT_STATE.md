@@ -13,7 +13,8 @@
 - Список URL и мета: **`client/seo/pages.seo.json`** (single source of truth для генерации sitemap).
 - `scripts/generate-seo.mjs` — `robots.txt` и `sitemap.xml` в `client/public` перед сборкой; URL → из `pages.seo.json`, база — `VITE_SITE_URL` / `client/.env`.
 - **Пример** `.env.example`: `VITE_SITE_URL=https://altakid.ru`.
-- **Изображения в контенте**: внешние **WebP** (Unsplash CDN с `fm=webp`), подписи `alt` заданы; вспомогательные пути: `client/src/lib/photoUrls.ts`.
+- **Изображения Hero**: `client/src/lib/photoUrls.ts` — только внешние Unsplash для Hero (по запросу не менялись).
+- **Скриншоты интерфейса**: `client/public/images/landing/screen-*.webp`, реестр `client/src/lib/appScreens.ts`, конвертация `node scripts/convert-app-screens.mjs`. Увеличение по клику: `ImageLightbox` (модальное окно, пропорции, max по высоте вьюпорта).
 - **Фон страницы**: тайл `client/public/images/landing/pattern-children-doodle.webp`, стили в `client/src/index.css` (`body::before`: `opacity`, `mix-blend-mode: multiply`). Пересборка из PNG: `node scripts/convert-doodle-to-webp.mjs` (опционально `DOODLE_PNG=путь`).
 
 ## Скрипты npm

@@ -9,16 +9,10 @@ import {
 } from "@/components/ui/breadcrumb";
 import { getSeoByPath } from "@/seo/loadPagesSeo";
 import { featureArticles, isFeatureSlug } from "@/content/featureArticles";
+import { featureScreenBySlug } from "@/lib/appScreens";
 import { JsonLd } from "@/components/JsonLd";
 import { absUrl } from "@/lib/siteOrigin";
-import { photos } from "@/lib/photoUrls";
-
-const heroBySlug: Record<string, { src: string; alt: string }> = {
-  "ekrannoe-vremya": { src: photos.screenTime, alt: "Руки с смартфоном: настройка лимитов экранного времени для ребёнка" },
-  geolokatsiya: { src: photos.geoMap, alt: "Вид на город сверху: геолокация в родительском приложении" },
-  "blokirovka-prilozhenij": { src: photos.lockDevice, alt: "Экран телефона с замком: блокировка приложений" },
-  "zaschita-zreniya": { src: photos.childReading, alt: "Ребёнок в безопасной дистанции от экрана: зрение и гигиена" },
-};
+import { ImageLightbox } from "@/components/ImageLightbox";
 
 export default function FeatureArticlePage() {
   const { slug = "" } = useParams();
@@ -31,7 +25,7 @@ export default function FeatureArticlePage() {
     return <Navigate to="/funkcii" replace />;
   }
   const content = featureArticles[slug];
-  const hero = heroBySlug[slug];
+  const hero = featureScreenBySlug[slug];
   const articleJson = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -72,16 +66,17 @@ export default function FeatureArticlePage() {
           {meta.description}
         </p>
 
-        <div className="rounded-2xl overflow-hidden border mb-10 aspect-[16/9] max-h-[320px]">
-          <img
-            src={hero.src}
-            width={1000}
-            height={600}
-            alt={hero.alt}
-            className="w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
-          />
+        <div className="mb-10 flex justify-center">
+          <div className="w-full max-w-[min(100%,300px)] overflow-hidden rounded-2xl border border-border/50 bg-zinc-100 shadow-md">
+            <ImageLightbox
+              src={hero.src}
+              alt={hero.alt}
+              className="w-full"
+              imgClassName="w-full h-auto max-h-[min(480px,55vh)] object-contain object-top"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
         </div>
 
         <p className="text-lg text-foreground/90 leading-relaxed mb-10">{content.intro}</p>

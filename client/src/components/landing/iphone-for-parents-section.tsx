@@ -3,7 +3,8 @@ import { MonitorSmartphone, ArrowRight, Apple } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { WEB_PARENT_APP_URL } from "@/lib/links";
-import { photos } from "@/lib/photoUrls";
+import { appScreens } from "@/lib/appScreens";
+import { ImageLightbox } from "@/components/ImageLightbox";
 
 export function IphoneForParentsSection() {
   return (
@@ -65,20 +66,18 @@ export function IphoneForParentsSection() {
             transition={{ duration: 0.5 }}
             className="order-1 lg:order-2"
           >
-            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border border-white/50 ring-1 ring-primary/10 aspect-[4/3] max-h-[400px]">
-              <img
-                src={photos.iphonesHands}
-                width={1000}
-                height={700}
-                alt="Родитель держит смартфон: веб-кабинет AltaKid в браузере на iPhone"
-                className="w-full h-full object-cover"
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/50 bg-zinc-100 shadow-2xl ring-1 ring-primary/10">
+              <div className="pointer-events-none absolute bottom-0 inset-x-0 z-10 bg-gradient-to-t from-black/65 to-transparent p-5 text-white">
+                <p className="text-sm font-medium">Родительское приложение · веб такой же по сценариям</p>
+              </div>
+              <ImageLightbox
+                src={appScreens.parentStatistics.src}
+                alt={appScreens.parentStatistics.alt}
+                className="w-full"
+                imgClassName="w-full h-auto max-h-[min(400px,48vh)] object-contain object-top"
                 loading="eager"
-                decoding="async"
                 fetchPriority="high"
               />
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
-                <p className="text-sm font-medium">Веб-кабинет для iPhone · Ребёнок — Android</p>
-              </div>
             </div>
           </motion.div>
         </div>

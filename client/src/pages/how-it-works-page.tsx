@@ -21,7 +21,8 @@ import { getSeoByPath } from "@/seo/loadPagesSeo";
 import { JsonLd } from "@/components/JsonLd";
 import { absUrl } from "@/lib/siteOrigin";
 import { APP_RUSTORE_URL, TRIAL_DAYS, WEB_PARENT_APP_URL } from "@/lib/links";
-import { photos } from "@/lib/photoUrls";
+import { appScreens } from "@/lib/appScreens";
+import { ImageLightbox } from "@/components/ImageLightbox";
 
 const steps: { icon: LucideIcon; title: string; text: string; color: string }[] = [
   {
@@ -98,16 +99,17 @@ export default function HowItWorksPage() {
           с AltaKid и все нужные функции работают. Магазин приложений сейчас один: <strong>RuStore</strong>.
         </p>
 
-        <div className="rounded-3xl overflow-hidden border mb-14 aspect-[16/9] max-h-[300px]">
-          <img
-            src={photos.heroFamily}
-            width={1200}
-            height={800}
-            alt="Семья вместе: родитель и ребёнок настраивают parental control (иллюстрация, можно заменить на скриншот из приложения)"
-            className="w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
-          />
+        <div className="mb-14 flex justify-center">
+          <div className="w-full max-w-[min(100%,340px)] overflow-hidden rounded-3xl border border-border/50 bg-zinc-100 shadow-md">
+            <ImageLightbox
+              src={appScreens.parentUnlockModal.src}
+              alt={appScreens.parentUnlockModal.alt}
+              className="w-full"
+              imgClassName="w-full h-auto max-h-[min(420px,52vh)] object-contain object-top"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
         </div>
 
         <h2 className="text-2xl font-bold mb-6">Пошагово</h2>

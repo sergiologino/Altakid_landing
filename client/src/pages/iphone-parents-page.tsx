@@ -11,7 +11,8 @@ import {
 } from "@/components/ui/breadcrumb";
 import { WEB_PARENT_APP_URL, APP_RUSTORE_URL, TRIAL_DAYS } from "@/lib/links";
 import { getSeoByPath } from "@/seo/loadPagesSeo";
-import { photos } from "@/lib/photoUrls";
+import { appScreens } from "@/lib/appScreens";
+import { ImageLightbox } from "@/components/ImageLightbox";
 import { JsonLd } from "@/components/JsonLd";
 import { absUrl } from "@/lib/siteOrigin";
 
@@ -56,16 +57,17 @@ export default function IphoneParentsPage() {
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed mb-10">{meta.description}</p>
 
-        <div className="rounded-3xl overflow-hidden border shadow-lg mb-12 aspect-[16/9] max-h-[380px]">
-          <img
-            src={photos.familySofa}
-            width={1200}
-            height={800}
-            alt="Семья на диване с телефоном: родитель настраивает parental control с iPhone в браузере"
-            className="w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
-          />
+        <div className="mb-12 flex justify-center">
+          <div className="w-full max-w-[min(100%,360px)] overflow-hidden rounded-3xl border border-border/50 bg-zinc-100 shadow-lg">
+            <ImageLightbox
+              src={appScreens.parentLocation.src}
+              alt={appScreens.parentLocation.alt}
+              className="w-full"
+              imgClassName="w-full h-auto max-h-[min(440px,50vh)] object-contain object-top"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
         </div>
 
         <h2 className="text-2xl font-heading font-bold mt-12 mb-4">Что доступно в веб-кабинете</h2>
