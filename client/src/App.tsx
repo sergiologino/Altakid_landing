@@ -1,12 +1,28 @@
+import { Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Home from "@/pages/home";
+import { AppLayout } from "@/components/layout/AppLayout";
+import HomePage from "@/pages/home";
+import IphoneParentsPage from "@/pages/iphone-parents-page";
+import FeaturesHubPage from "@/pages/features-hub-page";
+import FeatureArticlePage from "@/pages/feature-article-page";
+import HowItWorksPage from "@/pages/how-it-works-page";
+import NotFoundPage from "@/pages/not-found-page";
 
 function App() {
   return (
     <TooltipProvider>
       <Toaster />
-      <Home />
+      <Routes>
+        <Route path="/" element={<AppLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="dlya-iphone" element={<IphoneParentsPage />} />
+          <Route path="funkcii" element={<FeaturesHubPage />} />
+          <Route path="funkcii/:slug" element={<FeatureArticlePage />} />
+          <Route path="kak-eto-rabotaet" element={<HowItWorksPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
     </TooltipProvider>
   );
 }

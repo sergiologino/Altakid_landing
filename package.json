@@ -5,9 +5,10 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite --host --port 5000",
-    "build": "node scripts/generate-seo.mjs && vite build",
+    "build": "node scripts/generate-seo.mjs && vitest run && vite build",
     "preview": "vite preview --host --port 5000",
-    "check": "tsc"
+    "check": "tsc",
+    "test": "vitest run"
   },
   "notes": "static landing only (no backend, no replit)",
   "dependencies": {
@@ -51,8 +52,10 @@
     "react": "^19.2.0",
     "react-day-picker": "^9.11.1",
     "react-dom": "^19.2.0",
+    "react-helmet-async": "^3.0.0",
     "react-hook-form": "^7.66.0",
     "react-resizable-panels": "^2.1.9",
+    "react-router-dom": "^7.14.2",
     "recharts": "^2.15.4",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
@@ -64,15 +67,20 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.14",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/jsdom": "^28.0.1",
     "@types/node": "^20.19.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.0.4",
     "autoprefixer": "^10.4.21",
+    "jsdom": "^29.1.0",
     "postcss": "^8.5.6",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.1.14",
     "typescript": "5.6.3",
-    "vite": "^7.1.9"
-  },
-  "optionalDependencies": {}
+    "vite": "^7.1.9",
+    "vitest": "^4.1.5"
+  }
 }

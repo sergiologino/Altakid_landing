@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -31,5 +32,12 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
+  },
+  test: {
+    root: path.resolve(import.meta.dirname, "client"),
+    environment: "jsdom",
+    globals: true,
+    setupFiles: path.resolve(import.meta.dirname, "client", "src", "test", "setup.ts"),
+    include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
   },
 });

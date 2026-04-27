@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Sitemap (все публичные URL лендинга — из client/seo/pages.seo.json)
 Sitemap: http://localhost:5000/sitemap.xml

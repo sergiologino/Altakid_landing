@@ -1,9 +1,17 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { APP_RUSTORE_URL } from "@/lib/links";
+import { APP_RUSTORE_URL, WEB_PARENT_APP_URL } from "@/lib/links";
+
+const navLinks: { name: string; to: string }[] = [
+  { name: "Возможности", to: "/funkcii" },
+  { name: "Как это работает", to: "/kak-eto-rabotaet" },
+  { name: "iPhone / веб", to: "/dlya-iphone" },
+  { name: "Отзывы", to: "/#reviews" },
+];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -16,25 +24,19 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Возможности", href: "#features" },
-    { name: "Как это работает", href: "#how-it-works" },
-    { name: "Отзывы", href: "#reviews" },
-  ];
-
   return (
     <nav
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300",
-        scrolled ? "bg-white/80 backdrop-blur-md shadow-sm py-3" : "bg-transparent py-5"
+        scrolled ? "bg-white/90 backdrop-blur-md shadow-sm py-3" : "bg-white/40 backdrop-blur-sm py-5"
       )}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <a href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg group-hover:scale-105 transition-transform">
+        <Link to="/" className="flex items-center gap-2 group">
+          <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg group-hover:scale-105 transition-transform ring-1 ring-primary/10">
             <img
               src="/favicon.svg"
-              alt="AltaKid"
+              alt="Логотип AltaKid — родительский контроль"
               className="w-full h-full"
               width={40}
               height={40}
@@ -45,53 +47,66 @@ export function Navbar() {
           <span className="text-2xl font-heading font-bold text-foreground tracking-tight">
             AltaKid
           </span>
-        </a>
+        </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
+            <Link
+              key={link.to}
+              to={link.to}
               className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-2">
           <Button
             asChild
-            className="rounded-full px-6 font-bold shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5"
+            variant="ghost"
+            size="sm"
+            className="rounded-full text-primary font-semibold"
+          >
+            <a href={WEB_PARENT_APP_URL} target="_blank" rel="noopener noreferrer">
+              Веб-кабинет
+            </a>
+          </Button>
+          <Button
+            asChild
+            className="rounded-full px-5 font-bold shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-0.5"
           >
             <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">
-              Скачать бесплатно
+              RuStore
             </a>
           </Button>
         </div>
 
-        {/* Mobile Menu */}
         <Sheet>
           <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" aria-label="Открыть меню">
               <Menu className="w-6 h-6" />
             </Button>
           </SheetTrigger>
           <SheetContent>
-            <div className="flex flex-col gap-6 mt-10">
+            <div className="flex flex-col gap-5 mt-10">
               {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
+                <Link
+                  key={link.to}
+                  to={link.to}
                   className="text-lg font-medium text-foreground hover:text-primary"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
-              <Button asChild className="w-full mt-4">
+              <Button asChild variant="outline" className="w-full mt-2 rounded-full">
+                <a href={WEB_PARENT_APP_URL} target="_blank" rel="noopener noreferrer">
+                  Веб-кабинет
+                </a>
+              </Button>
+              <Button asChild className="w-full rounded-full">
                 <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">
-                  Скачать бесплатно
+                  Скачать (RuStore)
                 </a>
               </Button>
             </div>

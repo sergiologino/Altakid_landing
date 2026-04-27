@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, "..");
 
 function normalizeSiteUrl(raw) {
   if (!raw) return null;
@@ -29,44 +33,56 @@ function readDotEnvFile(filePath) {
   return out;
 }
 
-const repoRoot = path.resolve(import.meta.dirname, "..");
-const publicDir = path.resolve(repoRoot, "client", "public");
-fs.mkdirSync(publicDir, { recursive: true });
-
 const clientEnvPath = path.resolve(repoRoot, "client", ".env");
 const clientEnv = readDotEnvFile(clientEnvPath);
 
-const siteUrl = normalizeSiteUrl(process.env.VITE_SITE_URL)
+const siteUrl =
+  normalizeSiteUrl(process.env.VITE_SITE_URL)
   || normalizeSiteUrl(process.env.SITE_URL)
   || normalizeSiteUrl(clientEnv.VITE_SITE_URL);
 
 if (!siteUrl) {
   console.warn(
-    "[generate-seo] SITE_URL is not set or invalid. Set VITE_SITE_URL=https://your-domain.ru (recommended) or put it into client/.env.",
+    "[generate-seo] VITE_SITE_URL is not set or invalid. Set VITE_SITE_URL=https://your-domain.ru or put it into client/.env.",
   );
 }
 
 const baseUrl = siteUrl ?? "https://example.com";
 const today = new Date().toISOString().slice(0, 10);
 
+const pagesPath = path.resolve(repoRoot, "client", "seo", "pages.seo.json");
+const { pages } = JSON.parse(fs.readFileSync(pagesPath, "utf-8"));
+
+const publicDir = path.resolve(repoRoot, "client", "public");
+fs.mkdirSync(publicDir, { recursive: true });
+
+const urlLines = pages
+  .map((p) => {
+    const loc = p.path === "/" ? `${baseUrl}/` : `${baseUrl}${p.path}`;
+    const priority = p.path === "/" ? "1.0" : "0.8";
+    return `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+  })
+  .join("\n");
+
 const robotsTxt = `User-agent: *
 Allow: /
 
+# Sitemap (все публичные URL лендинга — из client/seo/pages.seo.json)
 Sitemap: ${baseUrl}/sitemap.xml
 `;
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${baseUrl}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+${urlLines}
 </urlset>
 `;
 
 fs.writeFileSync(path.resolve(publicDir, "robots.txt"), robotsTxt, "utf-8");
 fs.writeFileSync(path.resolve(publicDir, "sitemap.xml"), sitemapXml, "utf-8");
 
-
+console.log("[generate-seo] Wrote robots.txt and sitemap.xml with", pages.length, "URLs →", baseUrl);

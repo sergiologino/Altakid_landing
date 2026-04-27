@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
-import { APP_RUSTORE_URL } from "@/lib/links";
+import { APP_RUSTORE_URL, TRIAL_DAYS, WEB_PARENT_APP_URL } from "@/lib/links";
 
 export function Testimonials() {
   const reviews = [
@@ -91,7 +91,8 @@ export function CTASection() {
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6">Начните заботиться о цифровом здоровье ребенка сегодня</h2>
             <p className="text-xl text-purple-100 mb-10 max-w-2xl mx-auto">
-              Скачайте AltaKid бесплатно и получите полный доступ к Premium-функциям на 2 недели.
+              {TRIAL_DAYS} дней полного доступа: убедитесь, что детский гаджет подходит, а функции — на месте, затем
+              оформите подписку. Приложение — в RuStore; родитель может начать в веб-кабинете или с телефона.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -102,6 +103,16 @@ export function CTASection() {
               >
                 <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">
                   Скачать в RuStore
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-16 px-8 rounded-xl border-2 border-white/40 text-white bg-white/10 hover:bg-white/20 text-lg font-bold"
+              >
+                <a href={WEB_PARENT_APP_URL} target="_blank" rel="noopener noreferrer">
+                  Войти в веб-кабинет (iPhone)
                 </a>
               </Button>
             </div>
