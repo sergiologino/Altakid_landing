@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Clock, MapPin, Lock, Eye, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -16,10 +16,20 @@ import { ImageLightbox } from "@/components/ImageLightbox";
 import { cn } from "@/lib/utils";
 
 const cards = [
-  { to: "/funkcii/ekrannoe-vremya", title: "Экранное время", text: "Лимиты, расписания, прозрачный остаток времени.", icon: Clock, screen: appScreens.parentStatistics },
-  { to: "/funkcii/geolokatsiya", title: "Геолокация", text: "Карта, место ребёнка, единая логика в приложении и веб-кабинете.", icon: MapPin, screen: appScreens.parentLocation },
-  { to: "/funkcii/blokirovka-prilozhenij", title: "Блокировка приложений", text: "Режимы, списки, сценарий «нужно сфокусироваться».", icon: Lock, screen: appScreens.childLocked },
-  { to: "/funkcii/zaschita-zreniya", title: "Защита зрения", text: "Блокировка экрана при близком расстоянии; разблокировка, когда ребёнок отодвинет телефон.", icon: Eye, screen: appScreens.visionPromo },
+  { to: "/funkcii/ekrannoe-vremya", title: "Экранное время", text: "Лимиты, расписания, прозрачный остаток времени.", screen: appScreens.parentStatistics },
+  { to: "/funkcii/geolokatsiya", title: "Геолокация", text: "Карта, место ребёнка, единая логика в приложении и веб-кабинете.", screen: appScreens.parentLocation },
+  {
+    to: "/funkcii/blokirovka-prilozhenij",
+    title: "Блокировка приложений",
+    text: "Устройство блокируется, чтобы меньше отвлекаться; сохраняются функции и приложения, нужные для безопасности и учёбы.",
+    screen: appScreens.childLocked,
+  },
+  {
+    to: "/funkcii/zaschita-zreniya",
+    title: "Защита зрения",
+    text: "Блокировка экрана при близком расстоянии; разблокировка, когда ребёнок отодвинет телефон.",
+    screen: appScreens.visionHub,
+  },
 ];
 
 function FeatureRow({
@@ -36,20 +46,32 @@ function FeatureRow({
         imageOnLeft ? "lg:justify-end" : "lg:justify-start"
       )}
     >
+      {/*
+        Рамка в фирменных сине-фиолетовых тонах + общая тень; картинка по размеру превью без лишнего «ящика».
+      */}
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-border/50 bg-zinc-100/80 shadow-sm",
-          "w-[min(68%,280px)] sm:w-[min(90%,320px)] lg:w-full lg:max-w-[300px]"
+          "w-fit max-w-[min(68vw,280px)] sm:max-w-[min(90vw,320px)] lg:max-w-[min(432px,36vw)]",
+          "rounded-[1.85rem] lg:rounded-[2.45rem]",
+          "border border-primary/50",
+          "bg-gradient-to-br from-primary/[0.08] via-transparent to-fuchsia-500/[0.06]",
+          "p-[1px]",
+          "shadow-[0_26px_54px_-14px_rgba(79,70,229,0.32),0_12px_28px_-14px_rgba(124,58,237,0.2)]",
+          "transition-[transform,box-shadow] duration-300 ease-out",
+          "hover:-translate-y-2 hover:shadow-[0_36px_72px_-18px_rgba(79,70,229,0.38),0_16px_36px_-16px_rgba(147,51,234,0.24)]"
         )}
       >
-        <div className="absolute left-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-white/90 text-primary shadow sm:h-12 sm:w-12">
-          <c.icon className="h-5 w-5 sm:h-6 sm:w-6" />
-        </div>
         <ImageLightbox
           src={c.screen.src}
           alt={c.screen.alt}
-          className="w-full"
-          imgClassName="h-auto max-h-[min(52vh,420px)] w-full object-contain object-top"
+          className={cn(
+            "w-full overflow-hidden rounded-[inherit] shadow-none ring-0",
+            "border-0"
+          )}
+          imgClassName={cn(
+            "block h-auto w-auto max-w-full rounded-[inherit]",
+            "max-h-[min(52vh,420px)] lg:max-h-[min(62vh,540px)]"
+          )}
         />
       </div>
     </div>
@@ -58,18 +80,18 @@ function FeatureRow({
   const copy = (
     <div
       className={cn(
-        "flex max-w-md flex-col gap-3",
+        "flex max-w-md flex-col gap-3 lg:max-w-xl lg:gap-4",
         !imageOnLeft && "lg:ml-auto lg:items-end lg:text-right"
       )}
     >
-      <h2 className="text-2xl font-bold text-foreground">
+      <h2 className="text-2xl font-bold text-foreground lg:text-[1.75rem] lg:leading-snug">
         <Link to={c.to} className="transition-colors hover:text-primary">
           {c.title}
         </Link>
       </h2>
       <p
         className={cn(
-          "text-[15px] leading-relaxed text-muted-foreground",
+          "text-[15px] leading-relaxed text-muted-foreground lg:text-lg",
           !imageOnLeft && "lg:text-right"
         )}
       >
@@ -78,17 +100,17 @@ function FeatureRow({
       <div className={cn(!imageOnLeft && "lg:self-end")}>
         <Link
           to={c.to}
-          className="inline-flex items-center text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center text-sm font-semibold text-primary hover:underline lg:text-base"
         >
           Читать
-          <ArrowRight className="ml-1 h-4 w-4" />
+          <ArrowRight className="ml-1 h-4 w-4 lg:h-[1.125rem] lg:w-[1.125rem]" />
         </Link>
       </div>
     </div>
   );
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-14">
+    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 lg:max-w-[min(77rem,94vw)] lg:grid-cols-2 lg:gap-x-[4.5rem] lg:gap-y-0">
       {imageOnLeft ? (
         <>
           <div className="flex justify-center lg:justify-end">{frame}</div>
@@ -116,7 +138,7 @@ export default function FeaturesHubPage() {
   return (
     <article className="pt-28 pb-20">
       <JsonLd data={webPage} />
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6">
         <Breadcrumb className="mb-8 max-w-3xl">
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -131,14 +153,16 @@ export default function FeaturesHubPage() {
           </BreadcrumbList>
         </Breadcrumb>
 
-        <div className="mx-auto mb-16 max-w-3xl text-center sm:text-left">
-          <h1 className="mb-6 text-4xl font-heading font-bold text-foreground md:text-5xl">
+        <div className="mx-auto mb-16 max-w-3xl text-center sm:text-left lg:mb-20 lg:max-w-4xl">
+          <h1 className="mb-6 text-4xl font-heading font-bold text-foreground md:text-5xl lg:text-[3.25rem] lg:leading-tight">
             {meta.h1}
           </h1>
-          <p className="text-xl leading-relaxed text-muted-foreground">{meta.description}</p>
+          <p className="text-xl leading-relaxed text-muted-foreground lg:text-2xl lg:leading-relaxed">
+            {meta.description}
+          </p>
         </div>
 
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 lg:gap-20">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 lg:max-w-[min(77rem,94vw)] lg:gap-24">
           {cards.map((c, i) => (
             <FeatureRow key={c.to} c={c} imageOnLeft={i % 2 === 0} />
           ))}

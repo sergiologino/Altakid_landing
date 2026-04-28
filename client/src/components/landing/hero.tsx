@@ -2,7 +2,8 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Star } from "lucide-react";
-import { photos } from "@/lib/photoUrls";
+import heroImage from "@assets/generated_images/happy_mother_and_son_looking_at_phone.png";
+import parentScreen from "@assets/parent_screen_1763735332930.png";
 import { APP_RUSTORE_URL, TRIAL_DAYS } from "@/lib/links";
 
 export function Hero() {
@@ -82,30 +83,26 @@ export function Hero() {
           >
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-white ring-1 ring-primary/10">
               <img
-                src={photos.heroFamily}
-                width={1400}
-                height={1050}
+                src={heroImage}
                 alt="Семья: мама и ребёнок смотрят на экран смартфона вместе дома"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="w-full h-auto object-cover aspect-[4/3]"
+                className="aspect-[4/3] h-auto w-full object-cover"
               />
 
               <motion.div
                 initial={{ y: 40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.8, duration: 0.6 }}
-                className="absolute -bottom-12 -left-6 w-48 md:w-56 rounded-[2rem] border-4 border-white shadow-2xl overflow-hidden hidden sm:block rotate-[-5deg] hover:rotate-0 transition-transform duration-500"
+                className="absolute -bottom-12 -left-6 hidden w-48 overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl transition-transform duration-500 sm:block md:w-64 rotate-[-6deg] hover:rotate-0"
               >
                 <img
-                  src={photos.heroParentPhone}
-                  width={800}
-                  height={1200}
-                  alt="Крупный план: родитель держит смартфон с интерфейсом родительского приложения"
+                  src={parentScreen}
+                  alt="Интерфейс родительского приложения AltaKid на экране смартфона"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-auto"
+                  className="h-auto w-full"
                 />
               </motion.div>
 

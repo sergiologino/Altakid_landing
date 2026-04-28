@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host --port 5000",
     "build": "node scripts/generate-seo.mjs && vitest run && vite build",
+    "screens": "node scripts/convert-app-screens.mjs",
     "preview": "vite preview --host --port 5000",
     "check": "tsc",
     "test": "vitest run"

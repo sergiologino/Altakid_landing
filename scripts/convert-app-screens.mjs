@@ -4,63 +4,147 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const base =
-  "C:\\Users\\savki\\.cursor\\projects\\e-1-MyProjects-1-Human-robofriend-Application\\assets";
+const repoRoot = path.resolve(__dirname, "..");
+const sourcesDir = path.join(repoRoot, "attached_assets/app-screen-sources");
+const outDir = path.join(repoRoot, "client/public/images/landing");
 
-const map = [
+const lanczos = { kernel: sharp.kernel.lanczos3 };
+const defaultWebp = { quality: 96, effort: 6 };
+const statisticsWebp = { quality: 98, effort: 6 };
+
+/**
+ * Целевая высота 1-й иллюстрации ≈ масштабу геолокации (~896px при ширине ~427 → при ширине 520 высота ~1008).
+ */
+const STATS_MAX_HEIGHT = 1008;
+const STATS_TARGET_WIDTH = 520;
+
+const jobs = [
   {
-    in:
-      "c__Users_savki_AppData_Roaming_Cursor_User_workspaceStorage_e50a0dad74d52137bb253700545b22f2_images_child_screen-51a40f88-a5d7-4a65-a8e4-4ce9b49bd994.png",
-    out: "screen-child-locked.webp",
-  },
-  {
-    in:
-      "c__Users_savki_AppData_Roaming_Cursor_User_workspaceStorage_e50a0dad74d52137bb253700545b22f2_images_parent_common_screen-fcf6b93d-6a9f-4a75-ba53-c0a8f5d39037.png",
     out: "screen-parent-statistics.webp",
+    in: "screen-parent-statistics.png",
+    trim: 12,
+    resizeWidth: STATS_TARGET_WIDTH,
+    maxHeight: STATS_MAX_HEIGHT,
+    webpOpts: statisticsWebp,
   },
   {
-    in:
-      "c__Users_savki_AppData_Roaming_Cursor_User_workspaceStorage_e50a0dad74d52137bb253700545b22f2_images_parent_screen-8a8a5d9b-5ea6-4e58-8485-a2302f85344e.png",
-    out: "screen-parent-restrictions.webp",
-  },
-  {
-    in:
-      "c__Users_savki_AppData_Roaming_Cursor_User_workspaceStorage_e50a0dad74d52137bb253700545b22f2_images_parent_location_screen-aae54e08-9520-4d4d-9788-e6c48e0a58b4.png",
     out: "screen-parent-location.webp",
+    in: "screen-parent-location.png",
+    trim: 30,
   },
   {
-    in:
-      "c__Users_savki_AppData_Roaming_Cursor_User_workspaceStorage_e50a0dad74d52137bb253700545b22f2_images_set_restrict-7721a2bd-3c0b-4468-b3e6-a7112bf1e528.png",
+    out: "screen-parent-restrictions.webp",
+    in: "screen-parent-restrictions.png",
+    trim: false,
+  },
+  {
+    out: "screen-child-locked.webp",
+    in: "screen-child-locked.png",
+    trim: false,
+    cropBorder: 6,
+  },
+  {
     out: "screen-parent-unlock-modal.webp",
+    in: "screen-parent-unlock-modal.png",
+    trim: false,
   },
   {
-    in:
-      "c__Users_savki_AppData_Roaming_Cursor_User_workspaceStorage_e50a0dad74d52137bb253700545b22f2_images_2-772bc077-a71b-4349-80c5-547d56ac6c47.png",
     out: "screen-vision-promo.webp",
+    in: "screen-vision-promo.png",
+    trim: 30,
+  },
+  {
+    out: "screen-vision-hub.webp",
+    in: "screen-vision-hub.png",
+    trim: false,
+    cropBorder: 6,
   },
 ];
 
-const outDir = path.resolve(__dirname, "../client/public/images/landing");
 fs.mkdirSync(outDir, { recursive: true });
 
-for (const { in: name, out: outName } of map) {
-  const input = path.join(base, name);
-  if (!fs.existsSync(input)) {
-    console.error("Missing:", input);
+for (const job of jobs) {
+  const inputPath = path.join(sourcesDir, job.in);
+  if (!fs.existsSync(inputPath)) {
+    console.error("Missing source:", inputPath);
     process.exit(1);
   }
-  const outPath = path.join(outDir, outName);
-  const image = sharp(input);
-  const meta = await image.metadata();
+
+  let pipeline = sharp(inputPath);
+  if (job.trim !== false) {
+    const buf = await sharp(inputPath).trim({ threshold: job.trim }).toBuffer();
+    pipeline = sharp(buf);
+  }
+
+  let meta = await pipeline.metadata();
+
+  if (
+    job.cropBorder &&
+    meta.width &&
+    meta.height &&
+    meta.width > 2 * job.cropBorder &&
+    meta.height > 2 * job.cropBorder
+  ) {
+    const b = job.cropBorder;
+    pipeline = pipeline.extract({
+      left: b,
+      top: b,
+      width: meta.width - 2 * b,
+      height: meta.height - 2 * b,
+    });
+    meta = await pipeline.metadata();
+  }
+
+  if (job.resizeWidth && meta.width) {
+    const resizedBuf = await pipeline
+      .resize({
+        width: job.resizeWidth,
+        ...lanczos,
+        withoutEnlargement: false,
+      })
+      .toBuffer();
+    pipeline = sharp(resizedBuf);
+    meta = await pipeline.metadata();
+  }
+
+  if (job.maxHeight && meta.height && meta.width) {
+    const h = Math.min(job.maxHeight, meta.height);
+    if (h < meta.height) {
+      const croppedBuf = await pipeline
+        .extract({
+          left: 0,
+          top: 0,
+          width: meta.width,
+          height: h,
+        })
+        .toBuffer();
+      pipeline = sharp(croppedBuf);
+      meta = await pipeline.metadata();
+    }
+  }
+
+  if (job.upscaleMinWidth && meta.width && meta.width < job.upscaleMinWidth) {
+    pipeline = pipeline.resize({
+      width: job.upscaleMinWidth,
+      ...lanczos,
+      withoutEnlargement: false,
+    });
+    meta = await pipeline.metadata();
+  }
+
   const maxW = 1200;
   if (meta.width && meta.width > maxW) {
-    await image
-      .resize({ width: maxW, withoutEnlargement: true })
-      .webp({ quality: 82, effort: 6 })
-      .toFile(outPath);
-  } else {
-    await image.webp({ quality: 82, effort: 6 }).toFile(outPath);
+    pipeline = pipeline.resize({
+      width: maxW,
+      withoutEnlargement: true,
+      ...lanczos,
+    });
+    meta = await pipeline.metadata();
   }
+
+  const outPath = path.join(outDir, job.out);
+  const webpSettings = job.webpOpts ? { ...defaultWebp, ...job.webpOpts } : defaultWebp;
+  await pipeline.webp(webpSettings).toFile(outPath);
   const st = await fs.promises.stat(outPath);
-  console.log(outName, "←", name.split("_").pop(), (st.size / 1024).toFixed(1) + " KB");
+  console.log(job.out, "←", job.in, (st.size / 1024).toFixed(1) + " KB");
 }
