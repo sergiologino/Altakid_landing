@@ -14,10 +14,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { absUrl } from "@/lib/siteOrigin";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { cn } from "@/lib/utils";
+import { FamilyControls } from "@/components/landing/family-controls";
 
 const cards = [
   { to: "/funkcii/ekrannoe-vremya", title: "Экранное время", text: "Лимиты, расписания, прозрачный остаток времени.", screen: appScreens.parentStatistics },
-  { to: "/funkcii/geolokatsiya", title: "Геолокация", text: "Карта, место ребёнка, единая логика в приложении и веб-кабинете.", screen: appScreens.parentLocation },
+  { to: "/funkcii/geolokatsiya", title: "Геолокация", text: "Местоположение ребёнка, статус связи и заряд его телефона.", screen: appScreens.parentLocation },
   {
     to: "/funkcii/blokirovka-prilozhenij",
     title: "Блокировка приложений",
@@ -167,6 +168,12 @@ export default function FeaturesHubPage() {
             <FeatureRow key={c.to} c={c} imageOnLeft={i % 2 === 0} />
           ))}
         </div>
+        <section className="mt-16 lg:mt-24" aria-labelledby="family-controls-heading">
+          <h2 id="family-controls-heading" className="mb-8 text-center text-3xl font-heading font-bold text-foreground">
+            Расписание и связь с ребёнком
+          </h2>
+          <FamilyControls />
+        </section>
       </div>
     </article>
   );

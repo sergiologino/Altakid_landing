@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, MapPin, Lock, Eye } from "lucide-react";
 import { ImageLightbox } from "@/components/ImageLightbox";
+import { FamilyControls } from "@/components/landing/family-controls";
 import { appScreens } from "@/lib/appScreens";
 
 const items = [
@@ -15,7 +16,7 @@ const items = [
   {
     to: "/funkcii/geolokatsiya",
     title: "Геолокация",
-    blurb: "Карта и положение устройства — из приложения или веб-кабинета.",
+    blurb: "Местоположение ребёнка, статус связи и заряд его телефона.",
     icon: MapPin,
     screen: appScreens.parentLocation,
   },
@@ -41,11 +42,8 @@ export function FeaturesTeaser() {
       <div className="container mx-auto px-4">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4 text-foreground">
-            Всё в одной экосистеме
+            Возможности AltaKid
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Ключевое на главной — детальные материалы на отдельных страницах.
-          </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 sm:items-stretch">
           {items.map((item, i) => (
@@ -85,6 +83,9 @@ export function FeaturesTeaser() {
               </Link>
             </motion.div>
           ))}
+        </div>
+        <div className="mt-10 sm:mt-14">
+          <FamilyControls />
         </div>
         <div className="text-center mt-12">
           <Link

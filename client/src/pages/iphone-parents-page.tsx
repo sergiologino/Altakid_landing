@@ -72,18 +72,24 @@ export default function IphoneParentsPage() {
 
         <h2 className="text-2xl font-heading font-bold mt-12 mb-4">Что доступно в веб-кабинете</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          Интерфейс на <strong>web.altakid.ru</strong> рассчитан на владельцев iPhone: вход по электронной почте, через Google, восстановление пароля, а также
-          сценарии регистрации. После привязки детского Android-устройства вы настраиваете лимиты, смотрите карту, статистику и при необходимости блокируете
-          отвлекающие приложения — в одной логике с Android-приложением для родителя.
+          Войдите на <strong>web.altakid.ru</strong> по электронной почте, через Яндекс ID или VK ID. После привязки Android-устройства
+          настройте расписание блокировок, смотрите статистику, местоположение, связь и заряд телефона ребёнка.
         </p>
         <ul className="space-y-3 mb-10">
-          {["Вход и регистрация в браузере", "Связь с детским Android-профилем", "Правила и уведомления в одной учётной записи"].map((t) => (
+          {["До 10 режимов расписания на ребёнка", "Подтверждение получения расписания детским телефоном", "Настройки звонков и доступа к MAX в профиле ребёнка"].map((t) => (
             <li key={t} className="flex gap-2 text-foreground/90">
               <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
               {t}
             </li>
           ))}
         </ul>
+
+        <h2 className="text-2xl font-heading font-bold mt-12 mb-4">Резервная связь через MAX</h2>
+        <p className="text-muted-foreground leading-relaxed mb-8">
+          Если мобильный интернет ограничен «белыми списками», заранее подключённый резервный канал может передать команды
+          блокировки, разблокировки и запрос местоположения, пока MAX доступен. Функция экспериментальная. Инструкция по подключению
+          есть в профиле ребёнка в веб-кабинете.
+        </p>
 
         <h2 className="text-2xl font-heading font-bold mt-12 mb-4">Почему нет iOS-приложения в App Store</h2>
         <p className="text-muted-foreground leading-relaxed mb-8">

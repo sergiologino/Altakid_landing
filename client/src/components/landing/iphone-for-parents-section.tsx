@@ -31,10 +31,9 @@ export function IphoneForParentsSection() {
               <span className="text-primary">без установки с App Store</span>
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Установить родительское приложение из магазина Apple для этой модели продукта нельзя — зато есть{" "}
-              <strong>веб-кабинет</strong> на <span className="whitespace-nowrap">web.altakid.ru</span>: вход по почте или через Google, те же
-              лимиты, карта, статистика и блокировки, что в приложении на Android.{" "}
-              <strong>Телефон ребёнка — только на Android</strong>; приложение сейчас распространяется через <strong>RuStore</strong>.
+              Откройте <strong>веб-кабинет</strong> на <span className="whitespace-nowrap">web.altakid.ru</span> и войдите по почте, через Яндекс ID или VK ID.
+              Из браузера можно настроить расписание блокировок, проверить карту, связь и заряд телефона ребёнка.
+              На Android ребёнка установите AltaKid из <strong>RuStore</strong>.
             </p>
             <ul className="space-y-3 text-foreground/90">
               <li className="flex gap-3">
