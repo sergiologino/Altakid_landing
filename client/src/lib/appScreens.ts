@@ -1,38 +1,29 @@
 import type { FeatureSlug } from "@/content/featureArticles";
 
-/** Скриншоты приложения AltaKid (WebP в `public/images/landing/`, см. `scripts/convert-app-screens.mjs`). */
+/** Скриншоты приложения AltaKid в `public/images/landing/`. */
 
 const b = "/images/landing";
 
 export const appScreens = {
   childLocked: {
-    src: `${b}/screen-child-locked.webp`,
-    alt: "Телефон ребёнка: экран «Телефон заблокирован» в AltaKid",
+    src: `${b}/block.webp`,
+    alt: "Экран заблокированного телефона с доступными звонками, сообщениями и учебными приложениями",
   },
   parentStatistics: {
-    src: `${b}/screen-parent-statistics.webp`,
-    alt: "Родительское приложение: статистика экрана, график по дням, список приложений",
+    src: `${b}/statistics.webp`,
+    alt: "Раздел «Статистика» с графиком экранного времени и списком приложений",
+  },
+  parentAppBlock: {
+    src: `${b}/app-check.webp`,
+    alt: "В разделе «Статистика» у TikTok стоит отметка «Заблокировано», а школьный дневник доступен",
   },
   parentRestrictions: {
-    src: `${b}/screen-parent-restrictions.webp`,
-    alt: "Ограничения: расстояние от экрана до глаз, блокировка при слишком близко, слайдер дистанции",
+    src: `${b}/restrictions.webp`,
+    alt: "Раздел «Ограничения»: режим «Время сна» и настройка расстояния от экрана до глаз",
   },
   parentLocation: {
-    src: `${b}/screen-parent-location.webp`,
-    alt: "Где ребёнок: карта с меткой местоположения и обновлением",
-  },
-  parentUnlockModal: {
-    src: `${b}/screen-parent-unlock-modal.webp`,
-    alt: "Статистика: временная разблокировка телефона с выбором длительности",
-  },
-  visionPromo: {
-    src: `${b}/screen-vision-promo.webp`,
-    alt: "AltaKid: защита зрения — экран блокируется при слишком близком расстоянии, настройка дистанции",
-  },
-  /** Иллюстрация «Защита зрения» на странице /funkcii (родительский экран). */
-  visionHub: {
-    src: `${b}/screen-vision-hub.webp`,
-    alt: "Родительское приложение AltaKid: ограничения и защита зрения",
+    src: `${b}/geo-location.webp`,
+    alt: "Раздел «Где ребёнок» с картой, статусом связи и зарядом телефона",
   },
 } as const;
 
@@ -43,6 +34,6 @@ export const featureScreenBySlug: Record<
 > = {
   "ekrannoe-vremya": appScreens.parentStatistics,
   geolokatsiya: appScreens.parentLocation,
-  "blokirovka-prilozhenij": appScreens.childLocked,
+  "blokirovka-prilozhenij": appScreens.parentAppBlock,
   "zaschita-zreniya": appScreens.parentRestrictions,
 };

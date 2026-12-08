@@ -73,7 +73,7 @@ export default function IphoneParentsPage() {
         <h2 className="text-2xl font-heading font-bold mt-12 mb-4">Что доступно в веб-кабинете</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Войдите на <strong>web.altakid.ru</strong> по электронной почте, через Яндекс ID или VK ID. После привязки Android-устройства
-          настройте расписание блокировок, смотрите статистику, местоположение, связь и заряд телефона ребёнка.
+          блокируйте отдельные приложения в «Статистике», настройте расписание для телефона и проверяйте его местоположение, связь и заряд.
         </p>
         <ul className="space-y-3 mb-10">
           {["До 10 режимов расписания на ребёнка", "Подтверждение получения расписания детским телефоном", "Настройки звонков и доступа к MAX в профиле ребёнка"].map((t) => (
@@ -114,8 +114,9 @@ export default function IphoneParentsPage() {
 
         <h2 className="text-2xl font-heading font-bold mt-12 mb-4">Ребёнок: установка</h2>
         <p className="text-muted-foreground mb-4">
-          Детский клиент для Android скачивайте в <strong>RuStore</strong> (других магазинов у приложения пока нет).
-          Первые {TRIAL_DAYS} дней — полный доступ для проверки совместимости.
+          После регистрации скачайте AltaKid из <strong>RuStore</strong> на Android ребёнка и выдайте разрешения. Затем{" "}
+          <Link to="/kak-eto-rabotaet" className="font-medium text-primary hover:underline">привяжите телефон по QR-коду</Link>{" "}
+          и настройте детский профиль. Первые {TRIAL_DAYS} дней — полный доступ для проверки совместимости.
         </p>
         <Button asChild variant="outline" className="rounded-full">
           <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">

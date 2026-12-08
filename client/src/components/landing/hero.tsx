@@ -35,7 +35,7 @@ export function Hero() {
             </h1>
 
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              Лимиты экрана, блокировки, геолокация и гигиена зрения в одной системе. Ребёнок использует{" "}
+              Блокируйте отдельные приложения, даже когда телефон ребёнка разблокирован. Настраивайте расписание и смотрите геолокацию. Ребёнок использует{" "}
               <strong>Android</strong>; если у вас <strong>iPhone</strong>, управляйте правилами из{" "}
               <strong>браузера</strong> на web.altakid.ru — без установки из App Store.
             </p>
@@ -46,10 +46,10 @@ export function Hero() {
                 size="lg"
                 className="rounded-full text-base px-8 h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-1 transition-all"
               >
-                <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">
-                  Скачать для ребёнка (RuStore)
+                <Link to="/kak-eto-rabotaet">
+                  Подключить AltaKid
                   <ArrowRight className="ml-2 w-5 h-5" />
-                </a>
+                </Link>
               </Button>
               <Button
                 asChild
@@ -57,7 +57,7 @@ export function Hero() {
                 size="lg"
                 className="rounded-full text-base h-14 border-2 border-primary/20 bg-white/80"
               >
-                <Link to="/kak-eto-rabotaet">Как это работает</Link>
+                <a href={APP_RUSTORE_URL} target="_blank" rel="noopener noreferrer">Скачать в RuStore</a>
               </Button>
             </div>
 

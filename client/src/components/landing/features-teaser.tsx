@@ -7,6 +7,13 @@ import { appScreens } from "@/lib/appScreens";
 
 const items = [
   {
+    to: "/funkcii/blokirovka-prilozhenij",
+    title: "Блокировка приложений",
+    blurb: "Закройте доступ к TikTok, отдельным соцсетям и играм в «Статистике». Блокировка действует даже на разблокированном телефоне.",
+    icon: Lock,
+    screen: appScreens.parentAppBlock,
+  },
+  {
     to: "/funkcii/ekrannoe-vremya",
     title: "Экранное время",
     blurb: "Дневные лимиты и договорённости, видимые в профиле ребёнка.",
@@ -21,18 +28,11 @@ const items = [
     screen: appScreens.parentLocation,
   },
   {
-    to: "/funkcii/blokirovka-prilozhenij",
-    title: "Блокировка приложений",
-    blurb: "Школа, сон, фокус — отключайте отвлечения по расписанию.",
-    icon: Lock,
-    screen: appScreens.childLocked,
-  },
-  {
     to: "/funkcii/zaschita-zreniya",
     title: "Защита зрения",
     blurb: "Экран блокируется, если телефон слишком близко; после отодвигания снова разблокируется.",
     icon: Eye,
-    screen: appScreens.visionPromo,
+    screen: appScreens.parentRestrictions,
   },
 ];
 

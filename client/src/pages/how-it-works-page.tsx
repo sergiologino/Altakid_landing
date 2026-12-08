@@ -1,14 +1,5 @@
-import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
-import {
-  Download,
-  MonitorSmartphone,
-  QrCode,
-  SlidersHorizontal,
-  Smartphone,
-  UserPlus,
-  Users,
-} from "lucide-react";
+import { MonitorSmartphone } from "lucide-react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -21,47 +12,7 @@ import { getSeoByPath } from "@/seo/loadPagesSeo";
 import { JsonLd } from "@/components/JsonLd";
 import { absUrl } from "@/lib/siteOrigin";
 import { APP_RUSTORE_URL, TRIAL_DAYS, WEB_PARENT_APP_URL } from "@/lib/links";
-import { appScreens } from "@/lib/appScreens";
-import { ImageLightbox } from "@/components/ImageLightbox";
-
-const steps: { icon: LucideIcon; title: string; text: string; color: string }[] = [
-  {
-    icon: Smartphone,
-    title: "Родитель устанавливает у себя",
-    text: "Приложение AltaKid из RuStore (Android) и/или веб-кабинет web.altakid.ru в браузере. Порядок шагов не важен — главное, что родитель сначала входит в свою учётную запись.",
-    color: "bg-violet-600",
-  },
-  {
-    icon: UserPlus,
-    title: "Добавляет ребёнка",
-    text: "В кабинете создаёте карточку ребёнка: имя, устройство и сценарий привязки по подсказкам.",
-    color: "bg-indigo-600",
-  },
-  {
-    icon: Download,
-    title: "Устанавливает на телефон ребёнка",
-    text: "На Android-устройстве ребёнка устанавливаете то же приложение — только из RuStore.",
-    color: "bg-sky-600",
-  },
-  {
-    icon: QrCode,
-    title: "Считывание QR с телефона родителя",
-    text: "На устройстве ребёнка в режиме привязки сканируете QR-код, который показан на экране родителя. Это связывает детский телефон с вашей учётной записью.",
-    color: "bg-emerald-600",
-  },
-  {
-    icon: Users,
-    title: "Несколько детей — один тариф",
-    text: "Детей в подписке может быть сколько угодно: оплата единая на семью, а не «за каждого отдельно».",
-    color: "bg-amber-600",
-  },
-  {
-    icon: SlidersHorizontal,
-    title: "Правила под каждого",
-    text: "Лимиты экрана, гео, блокировки и режимы настраиваются отдельно для каждого ребёнка.",
-    color: "bg-fuchsia-600",
-  },
-];
+import { setupSteps } from "@/content/setupSteps";
 
 export default function HowItWorksPage() {
   const meta = getSeoByPath("/kak-eto-rabotaet")!;
@@ -71,6 +22,7 @@ export default function HowItWorksPage() {
     name: meta.h1,
     url: absUrl("/kak-eto-rabotaet"),
     description: meta.description,
+    step: setupSteps.map(({ title, text }) => ({ "@type": "HowToStep", name: title, text })),
   };
 
   return (
@@ -99,22 +51,9 @@ export default function HowItWorksPage() {
           с AltaKid и все нужные функции работают. Магазин приложений сейчас один: <strong>RuStore</strong>.
         </p>
 
-        <div className="mb-14 flex justify-center">
-          <div className="w-full max-w-[min(100%,340px)] overflow-hidden rounded-3xl border border-border/50 bg-zinc-100 shadow-md">
-            <ImageLightbox
-              src={appScreens.parentUnlockModal.src}
-              alt={appScreens.parentUnlockModal.alt}
-              className="w-full"
-              imgClassName="w-full h-auto max-h-[min(420px,52vh)] object-contain object-top"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </div>
-        </div>
-
         <h2 className="text-2xl font-bold mb-6">Пошагово</h2>
         <ol className="space-y-5 list-none pl-0">
-          {steps.map((step, i) => (
+          {setupSteps.map((step, i) => (
             <li
               key={step.title}
               className="flex gap-4 p-5 rounded-2xl border border-border/60 bg-gradient-to-r from-white to-secondary/20"
@@ -122,7 +61,7 @@ export default function HowItWorksPage() {
               <div
                 className={`w-12 h-12 rounded-xl ${step.color} flex items-center justify-center text-white shadow shrink-0`}
               >
-                <step.icon className="w-6 h-6" />
+                <step.icon className="w-6 h-6" aria-hidden />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-foreground">
@@ -133,6 +72,10 @@ export default function HowItWorksPage() {
             </li>
           ))}
         </ol>
+
+        <p className="mt-6 text-muted-foreground">
+          Если в семье несколько детей, подключите каждый телефон к одной учётной записи. Тариф общий, правила для каждого ребёнка задаются отдельно.
+        </p>
 
         <div className="mt-12 p-6 rounded-2xl bg-primary/5 border border-primary/15">
           <h3 className="font-bold text-foreground flex items-center gap-2 mb-3">

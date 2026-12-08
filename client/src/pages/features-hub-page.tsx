@@ -17,19 +17,19 @@ import { cn } from "@/lib/utils";
 import { FamilyControls } from "@/components/landing/family-controls";
 
 const cards = [
-  { to: "/funkcii/ekrannoe-vremya", title: "Экранное время", text: "Лимиты, расписания, прозрачный остаток времени.", screen: appScreens.parentStatistics },
-  { to: "/funkcii/geolokatsiya", title: "Геолокация", text: "Местоположение ребёнка, статус связи и заряд его телефона.", screen: appScreens.parentLocation },
   {
     to: "/funkcii/blokirovka-prilozhenij",
     title: "Блокировка приложений",
-    text: "Устройство блокируется, чтобы меньше отвлекаться; сохраняются функции и приложения, нужные для безопасности и учёбы.",
-    screen: appScreens.childLocked,
+    text: "Блокируйте выбранные игры и соцсети в разделе «Статистика». Запрет действует постоянно, даже когда телефон разблокирован.",
+    screen: appScreens.parentAppBlock,
   },
+  { to: "/funkcii/ekrannoe-vremya", title: "Экранное время", text: "Лимиты, расписания, прозрачный остаток времени.", screen: appScreens.parentStatistics },
+  { to: "/funkcii/geolokatsiya", title: "Геолокация", text: "Местоположение ребёнка, статус связи и заряд его телефона.", screen: appScreens.parentLocation },
   {
     to: "/funkcii/zaschita-zreniya",
     title: "Защита зрения",
     text: "Блокировка экрана при близком расстоянии; разблокировка, когда ребёнок отодвинет телефон.",
-    screen: appScreens.visionHub,
+    screen: appScreens.parentRestrictions,
   },
 ];
 
