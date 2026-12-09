@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { formatSubscriptionPrice, subscriptionPlans } from "@/content/subscriptionPlans";
+import { FAMILY_ACCOUNT_DESCRIPTION, formatSubscriptionPrice, subscriptionPlans } from "@/content/subscriptionPlans";
 import { APP_REVIEWS_URL, APP_RUSTORE_URL, TRIAL_DAYS, WEB_PARENT_APP_URL } from "@/lib/links";
 
 export function TrialSection() {
@@ -26,6 +26,7 @@ export function TrialSection() {
             </div>
           ))}
         </dl>
+        <p className="mb-6 font-medium text-foreground">{FAMILY_ACCOUNT_DESCRIPTION}</p>
         <Button asChild variant="outline" className="rounded-full">
           <a href={WEB_PARENT_APP_URL}>Посмотреть тарифы в кабинете</a>
         </Button>

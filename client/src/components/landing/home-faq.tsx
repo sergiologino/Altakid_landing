@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { formatSubscriptionPrice, subscriptionPlans } from "@/content/subscriptionPlans";
+import { FAMILY_ACCOUNT_DESCRIPTION, formatSubscriptionPrice, subscriptionPlans } from "@/content/subscriptionPlans";
 import { MIN_ANDROID_VERSION, TRIAL_DAYS } from "@/lib/links";
 
 const faqItems: { q: string; a: string }[] = [
@@ -29,7 +29,7 @@ const faqItems: { q: string; a: string }[] = [
   },
   {
     q: "Сколько стоит подписка AltaKid?",
-    a: `Семейная подписка AltaKid стоит ${subscriptionPlans.map(({ price, period }) => `${formatSubscriptionPrice(price)} за ${period}`).join(" или ")}.`,
+    a: `Семейная подписка AltaKid стоит ${subscriptionPlans.map(({ price, period }) => `${formatSubscriptionPrice(price)} за ${period}`).join(" или ")}. ${FAMILY_ACCOUNT_DESCRIPTION}`,
   },
 ];
 
