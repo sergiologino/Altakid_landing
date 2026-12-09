@@ -23,7 +23,12 @@ const cards = [
     text: "Блокируйте выбранные игры и соцсети в разделе «Статистика». Запрет действует постоянно, даже когда телефон разблокирован.",
     screen: appScreens.parentAppBlock,
   },
-  { to: "/funkcii/ekrannoe-vremya", title: "Экранное время", text: "Лимиты, расписания, прозрачный остаток времени.", screen: appScreens.parentStatistics },
+  {
+    to: "/funkcii/ekrannoe-vremya",
+    title: "Экранное время",
+    text: "На заблокированном телефоне ребёнок видит обратный отсчёт до конца ограничения.",
+    screen: appScreens.childBlockTimer,
+  },
   { to: "/funkcii/geolokatsiya", title: "Геолокация", text: "Местоположение ребёнка, статус связи и заряд его телефона.", screen: appScreens.parentLocation },
   {
     to: "/funkcii/zaschita-zreniya",

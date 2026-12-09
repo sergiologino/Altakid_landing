@@ -16,9 +16,9 @@ const items = [
   {
     to: "/funkcii/ekrannoe-vremya",
     title: "Экранное время",
-    blurb: "Дневные лимиты и договорённости, видимые в профиле ребёнка.",
+    blurb: "Ребёнок видит, сколько времени осталось до конца блокировки.",
     icon: Clock,
-    screen: appScreens.parentStatistics,
+    screen: appScreens.childBlockTimer,
   },
   {
     to: "/funkcii/geolokatsiya",

@@ -9,6 +9,10 @@ export const appScreens = {
     src: `${b}/block.webp`,
     alt: "Экран заблокированного телефона с доступными звонками, сообщениями и учебными приложениями",
   },
+  childBlockTimer: {
+    src: `${b}/block_child_timer.webp`,
+    alt: "Детский экран в режиме «Домашка» с обратным отсчётом до конца блокировки",
+  },
   parentStatistics: {
     src: `${b}/statistics.webp`,
     alt: "Раздел «Статистика» с графиком экранного времени и списком приложений",
@@ -22,8 +26,12 @@ export const appScreens = {
     alt: "Раздел «Ограничения»: режим «Время сна» и настройка расстояния от экрана до глаз",
   },
   parentLocation: {
-    src: `${b}/geo-location.webp`,
+    src: `${b}/geo-locate.webp`,
     alt: "Раздел «Где ребёнок» с картой, статусом связи и зарядом телефона",
+  },
+  parentSchedule: {
+    src: `${b}/schedule.webp`,
+    alt: "Экран расписания блокировки с режимами для уроков и домашней работы",
   },
 } as const;
 
@@ -32,7 +40,7 @@ export const featureScreenBySlug: Record<
   FeatureSlug,
   (typeof appScreens)[keyof typeof appScreens]
 > = {
-  "ekrannoe-vremya": appScreens.parentStatistics,
+  "ekrannoe-vremya": appScreens.childBlockTimer,
   geolokatsiya: appScreens.parentLocation,
   "blokirovka-prilozhenij": appScreens.parentAppBlock,
   "zaschita-zreniya": appScreens.parentRestrictions,

@@ -18,25 +18,24 @@ export function FamilyControls() {
             В кабинете видно, получил ли телефон новые настройки. После синхронизации расписание работает и без интернета.
           </p>
         </div>
-        <figure className="mt-auto border-t border-primary/10 bg-gradient-to-br from-violet-50 to-indigo-100/70 p-4 sm:p-6">
+        <div className="mt-auto border-t border-primary/10 bg-gradient-to-br from-violet-50 to-indigo-100/70 p-4 sm:p-6">
           <div className="mx-auto grid max-w-xs grid-cols-2 gap-3 sm:gap-4">
             {[
-              { screen: appScreens.parentRestrictions, label: "У родителя" },
-              { screen: appScreens.childLocked, label: "У ребёнка" },
+              { screen: appScreens.parentSchedule, label: "Настройка расписания" },
+              { screen: appScreens.childLocked, label: "Экран ребёнка" },
             ].map(({ screen, label }) => (
-              <div key={screen.src}>
+              <figure key={screen.src}>
                 <ImageLightbox
                   src={screen.src}
                   alt={screen.alt}
                   className="w-full overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm"
                   imgClassName="aspect-[7/15] w-full object-contain"
                 />
-                <p className="mt-2 text-center text-xs font-medium text-muted-foreground">{label}</p>
-              </div>
+                <figcaption className="mt-2 text-center text-xs font-medium text-muted-foreground">{label}</figcaption>
+              </figure>
             ))}
           </div>
-          <figcaption className="mt-3 text-center text-xs text-muted-foreground">Режим «Время сна»</figcaption>
-        </figure>
+        </div>
       </article>
 
       <article className="flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-white shadow-sm">
