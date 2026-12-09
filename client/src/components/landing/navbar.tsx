@@ -10,7 +10,7 @@ const navLinks: { name: string; to: string }[] = [
   { name: "Возможности", to: "/funkcii" },
   { name: "Как это работает", to: "/kak-eto-rabotaet" },
   { name: "iPhone / веб", to: "/dlya-iphone" },
-  { name: "Отзывы", to: "/#reviews" },
+  { name: "Тарифы", to: "/#tarify" },
 ];
 
 export function Navbar() {

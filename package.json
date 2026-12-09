@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite --host --port 5000",
-    "build": "node scripts/generate-seo.mjs && vitest run && vite build",
+    "build": "vitest run && node scripts/build-landing.mjs",
     "screens": "node scripts/convert-app-screens.mjs",
     "preview": "vite preview --host --port 5000",
     "check": "tsc",
@@ -53,7 +53,6 @@
     "react": "^19.2.0",
     "react-day-picker": "^9.11.1",
     "react-dom": "^19.2.0",
-    "react-helmet-async": "^3.0.0",
     "react-hook-form": "^7.66.0",
     "react-resizable-panels": "^2.1.9",
     "react-router-dom": "^7.14.2",

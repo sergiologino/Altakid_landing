@@ -1,23 +1,31 @@
-import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { absUrl } from "@/lib/siteOrigin";
 import { getDefaultOgImagePath, getSeoByPath } from "@/seo/loadPagesSeo";
+import { JsonLd } from "@/components/JsonLd";
 
-export function SeoHelmet() {
+export function RouteMetadata() {
   const { pathname } = useLocation();
   const meta = getSeoByPath(pathname);
   if (!meta) {
-    return null;
+    return (
+      <>
+        <title>Страница не найдена — AltaKid</title>
+        <meta name="robots" content="noindex,follow" />
+      </>
+    );
   }
-  const canonical = absUrl(pathname);
+  const canonical = absUrl(meta.path);
   const ogImage = absUrl(getDefaultOgImagePath());
+  const breadcrumbs = [{ name: "Главная", item: absUrl("/") }];
+  if (meta.path.startsWith("/funkcii/")) {
+    breadcrumbs.push({ name: "Возможности", item: absUrl("/funkcii") });
+  }
+  breadcrumbs.push({ name: meta.h1, item: canonical });
 
   return (
-    <Helmet prioritizeSeoTags>
-      <html lang="ru" />
+    <>
       <title>{meta.title}</title>
       <meta name="description" content={meta.description} />
-      <meta name="keywords" content={meta.keywords} />
       <link rel="canonical" href={canonical} />
       <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
       <meta property="og:type" content="website" />
@@ -34,6 +42,18 @@ export function SeoHelmet() {
       <meta name="twitter:image" content={ogImage} />
       <meta name="author" content="AltaKid" />
       <meta name="application-name" content="AltaKid" />
-    </Helmet>
+      {meta.path !== "/" && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: breadcrumbs.map(({ name, item }, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name,
+            item,
+          })),
+        }} />
+      )}
+    </>
   );
 }

@@ -43,5 +43,6 @@ export const featureScreenBySlug: Record<
   "ekrannoe-vremya": appScreens.childBlockTimer,
   geolokatsiya: appScreens.parentLocation,
   "blokirovka-prilozhenij": appScreens.parentAppBlock,
+  "raspisanie-blokirovki": appScreens.parentSchedule,
   "zaschita-zreniya": appScreens.parentRestrictions,
 };

@@ -1,4 +1,5 @@
 import { PhoneOff, VideoOff } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { appScreens } from "@/lib/appScreens";
 
@@ -17,6 +18,9 @@ export function FamilyControls() {
             Задайте до 10 режимов на ребёнка в веб-кабинете. Выберите дни и часы для уроков, сна или семейного ужина.
             В кабинете видно, получил ли телефон новые настройки. После синхронизации расписание работает и без интернета.
           </p>
+          <Link to="/funkcii/raspisanie-blokirovki" className="mt-3 inline-block font-semibold text-primary hover:underline">
+            Как настроить расписание
+          </Link>
         </div>
         <div className="mt-auto border-t border-primary/10 bg-gradient-to-br from-violet-50 to-indigo-100/70 p-4 sm:p-6">
           <div className="mx-auto grid max-w-xs grid-cols-2 gap-3 sm:gap-4">

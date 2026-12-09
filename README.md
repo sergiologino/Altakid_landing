@@ -1,6 +1,6 @@
 # AltaKid — лендинг (статический)
 
-Сборка: Vite + React, отдача: **Nginx** со `index.html` для SPA-маршрутов. Репозиторий — только фронт, без бэкенда.
+Vite и React генерируют готовый HTML для каждого публичного маршрута. Nginx отдаёт страницы и ресурсы из `dist`. Для интерактивных элементов React подключается в браузере.
 
 ## Деплой в Coolify
 
@@ -15,7 +15,7 @@
 - Контейнер слушает **порт 80** (см. `EXPOSE 80` в `Dockerfile`).
 - В настройках сервиса Coolify укажите **внутренний порт 80** (Public Port настраивается прокси Coolify/Traefik отдельно).
 
-### 3. Переменные на этапе сборки (обязательно для продакшена)
+### 3. Переменные на этапе сборки
 
 Сайт и SEO (sitemap, robots, canonical) прошиваются в клиент **на этапе `npm run build`**. Задайте в Coolify раздел **Build Arguments** / **Build-time Environment** (имена без префикса `ARG` в UI часто совпадают с именами ниже):
 
@@ -23,7 +23,7 @@
 |------------|------------|
 | **`VITE_SITE_URL`** | Публичный origin сайта, **без** завершающего слэша. Пример: `https://altakid.ru` |
 
-Без валидного `VITE_SITE_URL` в `generate-seo` подставится заглушка (`https://example.com`), и sitemap/robots будут неверными.
+По умолчанию сборка использует `https://altakid.ru`. Передайте `VITE_SITE_URL`, если собираете сайт для другого HTTPS-домена. Сборка проверяет адрес и метаданные каждой страницы.
 
 Опционально (верификация поисковиков, если используете в коде):
 
@@ -32,11 +32,11 @@
 | `VITE_GOOGLE_SITE_VERIFICATION` | Мета-тег Google Search Console |
 | `VITE_YANDEX_VERIFICATION` | Мета-тег Яндекс.Вебмастер |
 
-В `Dockerfile` они объявлены как `ARG` и пробрасываются в `ENV` перед `npm run build` — задайте их в Coolify как build-time переменные.
+В `Dockerfile` они объявлены как `ARG` и пробрасываются в `ENV` перед `npm run build`. Существующий файл подтверждения Яндекс Вебмастера доступен по прежнему адресу.
 
 ### 4. Домен и HTTPS
 
-В Coolify привяжите домен к приложению: обычно SSL выдаётся автоматически (Let’s Encrypt). Прокси направляет HTTPS на ваш контейнер; сам Nginx отвечает по HTTP на :80 — это ожидаемо за reverse proxy.
+На внешнем прокси настройте постоянные перенаправления с HTTP и `www` на `https://altakid.ru` с сохранением пути и параметров. Контейнер принимает трафик от прокси по HTTP на порту 80.
 
 ### 5. Проверка образа локально
 
@@ -48,13 +48,13 @@ docker build -t altakid-landing:local \
 docker run --rm -p 8080:80 altakid-landing:local
 ```
 
-Откройте http://localhost:8080 и проверьте маршруты (SPA), например `/funkcii`.
+Откройте `http://localhost:8080/funkcii/raspisanie-blokirovki`. В исходном HTML должны быть заголовок и текст инструкции с собственным canonical. Проверьте `/sitemap.xml` и ответ `404` на несуществующий путь.
 
 Healthcheck образа дергает `GET http://127.0.0.1/` (см. `Dockerfile`) — Coolify может использовать это для статуса «здоров».
 
 ### 6. Обновление
 
-После push в ветку, из которой Coolify делает сборку, запустится новый деплой. При смене продакшен-домена обновите `VITE_SITE_URL` и пересоберите.
+В Coolify запустите деплой нужного коммита из ветки `main`. После публикации проверьте sitemap и выбранный canonical в Яндекс Вебмастере, затем отправьте изменившиеся страницы на переобход.
 
 ---
 
@@ -68,7 +68,6 @@ npm run dev
 Сборка как в Docker:
 
 ```bash
-export VITE_SITE_URL=https://example.com   # или Windows: set VITE_SITE_URL=...
 npm run build
 npm run preview
 ```
@@ -82,7 +81,6 @@ npm run preview
 | Файл | Роль |
 |------|------|
 | `Dockerfile` | Этап `node`: установка зависимостей, `npm run build`; этап `nginx`: копирование `/app/dist` в `/usr/share/nginx/html`. |
-| `nginx.conf` | SPA: `try_files $uri $uri/ /index.html`. |
+| `nginx.conf` | Отдаёт готовые HTML-страницы, перенаправляет URL с конечным слэшем и возвращает HTTP 404 для отсутствующих путей. |
+| `scripts/build-landing.mjs` | Собирает и проверяет HTML, `robots.txt` и `sitemap.xml` из списка страниц. |
 | `.dockerignore` | Исключает `node_modules`, `dist` и др. из контекста сборки. |
-
-Dockerfile проверен сборкой `docker build` (multi-stage, артефакт `dist`, Nginx).

@@ -1,15 +1,10 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { TRIAL_DAYS } from "@/lib/links";
+import { ChevronDown } from "lucide-react";
+import { MIN_ANDROID_VERSION, TRIAL_DAYS } from "@/lib/links";
 
 const faqItems: { q: string; a: string }[] = [
   {
-    q: "Почему у ребёнка только Android, а у меня iPhone?",
-    a: "Сейчас детский агент и политика магазинов рассчитаны на Android. Родителю с iPhone доступен веб-кабинет в браузере (web.altakid.ru) с теми же сценариями управления.",
+    q: "Работает ли AltaKid, если у родителя iPhone, а у ребёнка Android?",
+    a: `Да. На телефоне ребёнка нужен Android ${MIN_ANDROID_VERSION} или новее. Родитель с iPhone управляет AltaKid в браузере на web.altakid.ru.`,
   },
   {
     q: "Где взять приложение для ребёнка?",
@@ -24,12 +19,12 @@ const faqItems: { q: string; a: string }[] = [
     a: "Да. В «Статистике» откройте меню рядом с TikTok и выберите «Заблокировать». Запрет действует независимо от расписания, пока родитель его не снимет.",
   },
   {
-    q: "Нужен ли App Store на стороне родителя?",
-    a: "Нет. Для iPhone используйте веб-версию. Установка дополнительного «родительского» приложения из App Store в этой модели не требуется.",
+    q: "Действует ли расписание, если детский телефон без интернета?",
+    a: "Да, если телефон ребёнка уже получил расписание. Для получения новых настроек устройству нужно выйти на связь.",
   },
   {
-    q: "Сколько стоит и есть ли пробный период?",
-    a: `Предусмотрены ${TRIAL_DAYS} дней полного доступа, чтобы убедиться в совместимости гаджета и в работе всех функций. Несколько детей в одной семье — в рамках одного тарифа. Детали подписки — в кабинете.`,
+    q: "Сколько длится пробный период AltaKid?",
+    a: `Новому родительскому аккаунту доступны ${TRIAL_DAYS} дней пробного периода. Затем для полного доступа можно выбрать подписку на месяц или на год. Актуальные цены указаны в веб-кабинете.`,
   },
 ];
 
@@ -55,21 +50,17 @@ export function HomeFaq() {
         <h2 id="faq-heading" className="text-3xl font-heading font-bold text-center mb-4 text-foreground">
           Частые вопросы
         </h2>
-        <p className="text-center text-muted-foreground mb-10">
-          Краткие ответы для поиска и нейро-помощников: модель iPhone + Android, веб-кабинет и детский телефон.
-        </p>
-        <Accordion type="single" collapsible className="w-full">
-          {faqItems.map((item, i) => (
-            <AccordionItem key={i} value={`q-${i}`} className="border-border/80">
-              <AccordionTrigger className="text-left text-base font-semibold text-foreground hover:no-underline">
-                {item.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed text-[15px]">
-                {item.a}
-              </AccordionContent>
-            </AccordionItem>
+        <div className="mt-8">
+          {faqItems.map(({ q, a }) => (
+            <details key={q} className="group border-b border-border/80">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                {q}
+                <ChevronDown className="size-4 shrink-0 group-open:rotate-180" aria-hidden />
+              </summary>
+              <p className="pb-4 text-[15px] leading-relaxed text-muted-foreground">{a}</p>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   );

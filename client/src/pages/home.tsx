@@ -4,50 +4,49 @@ import { ProblemSection } from "@/components/landing/problem";
 import { FeaturesTeaser } from "@/components/landing/features-teaser";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { HomeFaq, homeFaqJsonLd } from "@/components/landing/home-faq";
-import { Testimonials, CTASection } from "@/components/landing/testimonials";
+import { Reviews, TrialSection, CTASection } from "@/components/landing/testimonials";
 import { JsonLd } from "@/components/JsonLd";
-import { TRIAL_DAYS } from "@/lib/links";
+import { APP_RUSTORE_URL, DEVELOPER_NAME, MIN_ANDROID_VERSION, SUPPORT_EMAIL, TRIAL_DAYS } from "@/lib/links";
 import { absUrl } from "@/lib/siteOrigin";
 
 export default function HomePage() {
   const org = {
-    "@context": "https://schema.org",
     "@type": "Organization",
-    name: "AltaKid",
+    "@id": absUrl("/#organization"),
+    name: DEVELOPER_NAME,
     url: absUrl("/"),
-    description: "Родительский контроль: веб-кабинет для iPhone, детский клиент на Android, лимиты, гео и безопасность.",
+    email: SUPPORT_EMAIL,
   };
   const website = {
-    "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": absUrl("/#website"),
     name: "AltaKid",
     url: absUrl("/"),
     inLanguage: "ru-RU",
-    publisher: { "@type": "Organization", name: "AltaKid" },
+    publisher: { "@id": org["@id"] },
   };
   const app = {
-    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": absUrl("/#application"),
     name: "AltaKid",
     applicationCategory: "SecurityApplication",
-    operatingSystem: "Android (ребёнок), iOS/веб (родитель)",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "RUB",
-      description: `${TRIAL_DAYS} дней полного доступа для проверки совместимости; далее подписка`,
-    },
+    operatingSystem: `Android ${MIN_ANDROID_VERSION} и новее`,
+    description: `Родительский контроль для Android ребёнка. У родителя приложение Android и веб-кабинет. Пробный период — ${TRIAL_DAYS} дней.`,
+    url: absUrl("/"),
+    installUrl: APP_RUSTORE_URL,
+    publisher: { "@id": org["@id"] },
   };
 
   return (
     <>
-      <JsonLd data={[org, website, app, homeFaqJsonLd()]} />
+      <JsonLd data={[{ "@context": "https://schema.org", "@graph": [org, website, app] }, homeFaqJsonLd()]} />
       <Hero />
       <IphoneForParentsSection />
       <ProblemSection />
       <FeaturesTeaser />
       <HowItWorks />
-      <Testimonials />
+      <TrialSection />
+      <Reviews />
       <HomeFaq />
       <CTASection />
     </>

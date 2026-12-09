@@ -9,7 +9,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { WEB_PARENT_APP_URL, APP_RUSTORE_URL, TRIAL_DAYS } from "@/lib/links";
+import { WEB_PARENT_APP_URL, APP_RUSTORE_URL, MIN_ANDROID_VERSION, TRIAL_DAYS } from "@/lib/links";
 import { getSeoByPath } from "@/seo/loadPagesSeo";
 import { appScreens } from "@/lib/appScreens";
 import { ImageLightbox } from "@/components/ImageLightbox";
@@ -49,7 +49,7 @@ export default function IphoneParentsPage() {
             <Apple className="w-3.5 h-3.5" />
             iPhone
           </span>
-          <span>Ребёнок — только Android</span>
+          <span>Ребёнок — Android {MIN_ANDROID_VERSION} и новее</span>
         </div>
 
         <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-6">
@@ -91,10 +91,10 @@ export default function IphoneParentsPage() {
           есть в профиле ребёнка в веб-кабинете.
         </p>
 
-        <h2 className="text-2xl font-heading font-bold mt-12 mb-4">Почему нет iOS-приложения в App Store</h2>
+        <h2 className="text-2xl font-heading font-bold mt-12 mb-4">Что установить на устройства</h2>
         <p className="text-muted-foreground leading-relaxed mb-8">
-          Для ряда сценариев родительского контроля магазин Apple накладывает ограничения, которых нет на Android. Поэтому для родителей с iPhone выбрана
-          <strong> веб-версия</strong> с полноценным кабинетом. Детский агент остаётся на Android, где требуется тесная интеграция с системой.
+          На iPhone родителя достаточно открыть <strong>веб-кабинет</strong> в браузере. На телефон ребёнка с Android {MIN_ANDROID_VERSION} или новее
+          установите приложение AltaKid из RuStore.
         </p>
 
         <div className="rounded-2xl bg-primary/5 border border-primary/15 p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">

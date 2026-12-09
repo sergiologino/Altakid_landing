@@ -49,7 +49,7 @@ export function FeaturesTeaser() {
           {items.map((item, i) => (
             <motion.div
               key={item.to}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06, duration: 0.4 }}

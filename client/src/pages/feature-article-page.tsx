@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import NotFoundPage from "./not-found-page";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -14,15 +15,23 @@ import { JsonLd } from "@/components/JsonLd";
 import { absUrl } from "@/lib/siteOrigin";
 import { ImageLightbox } from "@/components/ImageLightbox";
 
+const relatedFeatures = {
+  "ekrannoe-vremya": ["raspisanie-blokirovki", "blokirovka-prilozhenij"],
+  "blokirovka-prilozhenij": ["raspisanie-blokirovki"],
+  "raspisanie-blokirovki": ["blokirovka-prilozhenij"],
+  geolokatsiya: [],
+  "zaschita-zreniya": [],
+};
+
 export default function FeatureArticlePage() {
   const { slug = "" } = useParams();
   if (!isFeatureSlug(slug)) {
-    return <Navigate to="/funkcii" replace />;
+    return <NotFoundPage />;
   }
   const path = `/funkcii/${slug}` as const;
   const meta = getSeoByPath(path);
   if (!meta) {
-    return <Navigate to="/funkcii" replace />;
+    return <NotFoundPage />;
   }
   const content = featureArticles[slug];
   const hero = featureScreenBySlug[slug];
@@ -93,6 +102,17 @@ export default function FeatureArticlePage() {
         ))}
 
         <p className="text-sm text-muted-foreground border-t border-border pt-8">
+          {relatedFeatures[slug].map((relatedSlug) => {
+            const relatedPath = `/funkcii/${relatedSlug}`;
+            return (
+              <span key={relatedSlug}>
+                <Link to={relatedPath} className="text-primary font-medium hover:underline">
+                  {getSeoByPath(relatedPath)?.h1}
+                </Link>
+                {" · "}
+              </span>
+            );
+          })}
           <Link to="/funkcii" className="text-primary font-medium hover:underline">
             Все возможности
           </Link>

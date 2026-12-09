@@ -16,7 +16,7 @@ export function IphoneForParentsSection() {
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -16 }}
+            initial={{ x: -8 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
@@ -59,7 +59,7 @@ export function IphoneForParentsSection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 16 }}
+            initial={{ x: 8 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}

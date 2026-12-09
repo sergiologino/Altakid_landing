@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
 import { Shield } from "lucide-react";
-import { APP_RUSTORE_URL, WEB_PARENT_APP_URL } from "@/lib/links";
+import {
+  APP_RUSTORE_URL,
+  APP_VERSIONS_URL,
+  DEVELOPER_NAME,
+  PRIVACY_POLICY_URL,
+  SUPPORT_EMAIL,
+  WEB_PARENT_APP_URL,
+} from "@/lib/links";
 
 export function Footer() {
   return (
@@ -15,6 +22,7 @@ export function Footer() {
             <p className="max-w-md text-zinc-400 leading-relaxed">
               Родительский контроль: детский клиент на Android, кабинет родителя — в приложении на Android или в браузере на iPhone (web.altakid.ru).
             </p>
+            <p className="mt-4 text-sm">{DEVELOPER_NAME} · <a href={`mailto:${SUPPORT_EMAIL}`} className="underline underline-offset-4">{SUPPORT_EMAIL}</a></p>
           </div>
 
           <div>
@@ -36,8 +44,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/#reviews" className="hover:text-white transition-colors">
-                  Отзывы
+                <Link to="/#tarify" className="hover:text-white transition-colors">
+                  Тарифы
                 </Link>
               </li>
             </ul>
@@ -56,6 +64,8 @@ export function Footer() {
                   Веб-кабинет
                 </a>
               </li>
+              <li><a href={APP_VERSIONS_URL} className="hover:text-white transition-colors">История версий</a></li>
+              <li><a href={PRIVACY_POLICY_URL} className="hover:text-white transition-colors">Политика конфиденциальности</a></li>
             </ul>
           </div>
         </div>

@@ -16,10 +16,10 @@ function App() {
       <Routes>
         <Route path="/" element={<AppLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="dlya-iphone" element={<IphoneParentsPage />} />
-          <Route path="funkcii" element={<FeaturesHubPage />} />
-          <Route path="funkcii/:slug" element={<FeatureArticlePage />} />
-          <Route path="kak-eto-rabotaet" element={<HowItWorksPage />} />
+          <Route caseSensitive path="dlya-iphone" element={<IphoneParentsPage />} />
+          <Route caseSensitive path="funkcii" element={<FeaturesHubPage />} />
+          <Route caseSensitive path="funkcii/:slug" element={<FeatureArticlePage />} />
+          <Route caseSensitive path="kak-eto-rabotaet" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

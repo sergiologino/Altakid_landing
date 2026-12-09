@@ -1,66 +1,36 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Star } from "lucide-react";
-import { APP_RUSTORE_URL, TRIAL_DAYS, WEB_PARENT_APP_URL } from "@/lib/links";
+import { APP_REVIEWS_URL, APP_RUSTORE_URL, TRIAL_DAYS, WEB_PARENT_APP_URL } from "@/lib/links";
 
-export function Testimonials() {
-  const reviews = [
-    {
-      name: "Елена С.",
-      role: "Мама двух сыновей",
-      text: "Наконец-то прекратились скандалы из-за телефона. Дети знают, что у них есть 2 часа в день, и сами планируют время. Спасибо AltaKid!",
-      rating: 5
-    },
-    {
-      name: "Дмитрий К.",
-      role: "Папа 10-летней Алисы",
-      text: "Очень удобная функция геолокации. Всегда знаю, дошла ли дочь до школы. Интерфейс простой и понятный, разобрался за 5 минут.",
-      rating: 5
-    },
-    {
-      name: "Мария В.",
-      role: "Мама школьника",
-      text: "Функция защиты зрения — просто находка! Сын постоянно держал телефон у самого носа, теперь экран блокируется, пока не отодвинет устройство.",
-      rating: 5
-    }
-  ];
-
+export function TrialSection() {
   return (
-    <section id="reviews" className="py-24 bg-secondary/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Что говорят родители</h2>
-          <p className="text-lg text-muted-foreground">Более 50,000 семей в России доверяют безопасность своих детей AltaKid.</p>
-        </div>
+    <section id="tarify" className="scroll-mt-24 border-y border-border/60 bg-secondary/30 py-16">
+      <div className="container mx-auto max-w-3xl px-4">
+        <h2 className="mb-4 text-3xl font-heading font-bold">Тарифы и пробный период</h2>
+        <p className="mb-4 leading-relaxed text-muted-foreground">
+          Новому родительскому аккаунту доступны {TRIAL_DAYS} дней пробного периода. За это время можно проверить
+          совместимость телефона ребёнка и попробовать функции подписки.
+        </p>
+        <p className="mb-6 leading-relaxed text-muted-foreground">
+          Для полного доступа после пробного периода можно выбрать подписку на месяц или на год.
+          Тариф общий для семьи. Актуальные цены и состав тарифов доступны в разделе «Профиль» веб-кабинета.
+        </p>
+        <Button asChild variant="outline" className="rounded-full">
+          <a href={WEB_PARENT_APP_URL}>Посмотреть тарифы в кабинете</a>
+        </Button>
+      </div>
+    </section>
+  );
+}
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {reviews.map((review, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white p-8 rounded-3xl shadow-sm border border-border"
-            >
-              <div className="flex gap-1 text-yellow-400 mb-4">
-                {[...Array(review.rating)].map((_, j) => (
-                  <Star key={j} className="w-5 h-5 fill-current" />
-                ))}
-              </div>
-              <p className="text-foreground/80 mb-6 leading-relaxed">"{review.text}"</p>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-primary font-bold">
-                  {review.name[0]}
-                </div>
-                <div>
-                  <div className="font-bold text-foreground">{review.name}</div>
-                  <div className="text-xs text-muted-foreground">{review.role}</div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+export function Reviews() {
+  return (
+    <section id="reviews" className="scroll-mt-24 pt-12">
+      <div className="container mx-auto max-w-3xl px-4">
+        <h2 className="mb-3 text-2xl font-heading font-bold">Отзывы об AltaKid</h2>
+        <a href={APP_REVIEWS_URL} className="font-medium text-primary underline underline-offset-4">
+          Читать отзывы пользователей в RuStore
+        </a>
       </div>
     </section>
   );
@@ -84,7 +54,7 @@ export function CTASection() {
           </div>
           
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             className="relative z-10 max-w-3xl mx-auto"
