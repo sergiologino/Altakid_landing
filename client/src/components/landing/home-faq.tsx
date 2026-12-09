@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { formatSubscriptionPrice, subscriptionPlans } from "@/content/subscriptionPlans";
 import { MIN_ANDROID_VERSION, TRIAL_DAYS } from "@/lib/links";
 
 const faqItems: { q: string; a: string }[] = [
@@ -24,7 +25,11 @@ const faqItems: { q: string; a: string }[] = [
   },
   {
     q: "Сколько длится пробный период AltaKid?",
-    a: `Новому родительскому аккаунту доступны ${TRIAL_DAYS} дней пробного периода. Затем для полного доступа можно выбрать подписку на месяц или на год. Актуальные цены указаны в веб-кабинете.`,
+    a: `Новому родительскому аккаунту доступны ${TRIAL_DAYS} дней пробного периода. Затем для полного доступа можно выбрать подписку на месяц или на год.`,
+  },
+  {
+    q: "Сколько стоит подписка AltaKid?",
+    a: `Семейная подписка AltaKid стоит ${subscriptionPlans.map(({ price, period }) => `${formatSubscriptionPrice(price)} за ${period}`).join(" или ")}.`,
   },
 ];
 

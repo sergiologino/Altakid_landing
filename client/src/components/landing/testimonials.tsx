@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { formatSubscriptionPrice, subscriptionPlans } from "@/content/subscriptionPlans";
 import { APP_REVIEWS_URL, APP_RUSTORE_URL, TRIAL_DAYS, WEB_PARENT_APP_URL } from "@/lib/links";
 
 export function TrialSection() {
@@ -12,9 +13,19 @@ export function TrialSection() {
           совместимость телефона ребёнка и попробовать функции подписки.
         </p>
         <p className="mb-6 leading-relaxed text-muted-foreground">
-          Для полного доступа после пробного периода можно выбрать подписку на месяц или на год.
-          Тариф общий для семьи. Актуальные цены и состав тарифов доступны в разделе «Профиль» веб-кабинета.
+          После пробного периода для полного доступа можно выбрать семейную подписку на месяц или на год.
         </p>
+        <dl className="mb-6 grid gap-3 sm:grid-cols-2">
+          {subscriptionPlans.map(({ name, period, price }) => (
+            <div key={period} className="rounded-2xl border border-border/60 bg-white px-5 py-4">
+              <dt className="font-medium text-foreground">{name}</dt>
+              <dd className="mt-1">
+                <span className="text-2xl font-bold text-foreground">{formatSubscriptionPrice(price)}</span>
+                {" "}<span className="text-sm text-muted-foreground">за {period}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
         <Button asChild variant="outline" className="rounded-full">
           <a href={WEB_PARENT_APP_URL}>Посмотреть тарифы в кабинете</a>
         </Button>

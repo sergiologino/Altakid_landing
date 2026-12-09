@@ -6,6 +6,7 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { HomeFaq, homeFaqJsonLd } from "@/components/landing/home-faq";
 import { Reviews, TrialSection, CTASection } from "@/components/landing/testimonials";
 import { JsonLd } from "@/components/JsonLd";
+import { subscriptionPlans } from "@/content/subscriptionPlans";
 import { APP_RUSTORE_URL, DEVELOPER_NAME, MIN_ANDROID_VERSION, SUPPORT_EMAIL, TRIAL_DAYS } from "@/lib/links";
 import { absUrl } from "@/lib/siteOrigin";
 
@@ -34,6 +35,19 @@ export default function HomePage() {
     description: `Родительский контроль для Android ребёнка. У родителя приложение Android и веб-кабинет. Пробный период — ${TRIAL_DAYS} дней.`,
     url: absUrl("/"),
     installUrl: APP_RUSTORE_URL,
+    offers: subscriptionPlans.map(({ name, duration, price }) => ({
+      "@type": "Offer",
+      name,
+      url: absUrl("/#tarify"),
+      price,
+      priceCurrency: "RUB",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price,
+        priceCurrency: "RUB",
+        billingDuration: duration,
+      },
+    })),
     publisher: { "@id": org["@id"] },
   };
 
