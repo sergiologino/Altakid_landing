@@ -48,6 +48,11 @@ export function Footer() {
                   Тарифы
                 </Link>
               </li>
+              <li>
+                <Link to="/stati/roditelskiy-kontrol-2026" className="hover:text-white transition-colors">
+                  Сравнение приложений
+                </Link>
+              </li>
             </ul>
           </div>
 

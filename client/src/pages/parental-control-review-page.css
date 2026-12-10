@@ -1,0 +1,47 @@
+.parental-review {
+  width: min(100%, 75rem);
+  margin-inline: auto;
+  padding: 7rem clamp(1rem, 4vw, 3.25rem) 3rem;
+  line-height: 1.65;
+}
+
+.parental-review h1,
+.parental-review h2 {
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.parental-review h1 { margin: .6rem 0 1.15rem; font-size: clamp(2rem, 5vw, 3.5rem); }
+.parental-review h2 { margin-bottom: .9rem; font-size: clamp(1.45rem, 3vw, 2.2rem); }
+.parental-review h3 { margin: 1rem 0 .5rem; font-size: 1.15rem; font-weight: 700; }
+.parental-review p { margin-bottom: .85rem; }
+.parental-review a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: .17em; overflow-wrap: anywhere; }
+.parental-review section[id] { scroll-margin-top: 6rem; }
+.parental-review :is(time, .sources, figcaption) { color: hsl(var(--muted-foreground)); font-size: .875rem; }
+.parental-review .hero { padding: clamp(1rem, 4vw, 2.75rem); background: hsl(var(--secondary)); border-radius: 1.25rem; }
+.parental-review .hero img { width: 100%; height: auto; max-height: 28rem; object-fit: cover; border-radius: 1rem; margin-top: 1rem; }
+.parental-review section { padding-block: clamp(1.6rem, 4vw, 3.15rem); border-bottom: 1px solid hsl(var(--border)); }
+.parental-review :is(.method > *, .conclusion > *, .product-hero p) { max-width: 76ch; }
+.parental-review :is(ol, ul) { padding-inline-start: 1.5rem; margin-block: 1rem; }
+.parental-review ol { list-style-type: decimal; }
+.parental-review ul { list-style-type: disc; }
+.parental-review li { margin-bottom: .45rem; }
+.parental-review .product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+.parental-review .product-hero { grid-template-columns: minmax(0, 1fr); }
+.parental-review .sources { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: 1rem; }
+.parental-review figure img { display: block; width: 100%; height: auto; border: 1px solid hsl(var(--border)); border-radius: 1rem; }
+.parental-review figcaption { margin-top: .45rem; line-height: 1.4; }
+.parental-review .gallery { max-width: 33rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.parental-review .table-scroll { overflow-x: auto; border: 1px solid hsl(var(--border)); border-radius: 1rem; }
+.parental-review table { border-collapse: collapse; width: 100%; min-width: 90rem; font-size: .875rem; line-height: 1.45; }
+.parental-review caption { text-align: left; padding: .85rem 1rem; color: hsl(var(--muted-foreground)); }
+.parental-review :is(th, td) { padding: .75rem; border-top: 1px solid hsl(var(--border)); vertical-align: top; text-align: left; }
+.parental-review th { background: hsl(var(--secondary)); }
+.parental-review tbody th { min-width: 9rem; }
+
+@media (max-width: 40rem) {
+  .parental-review .product { grid-template-columns: minmax(0, 1fr); }
+  .parental-review .product > figure { max-width: 15rem; }
+}

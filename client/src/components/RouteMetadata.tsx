@@ -15,7 +15,7 @@ export function RouteMetadata() {
     );
   }
   const canonical = absUrl(meta.path);
-  const ogImage = absUrl(getDefaultOgImagePath());
+  const ogImage = absUrl(meta.ogImage ?? getDefaultOgImagePath());
   const breadcrumbs = [{ name: "Главная", item: absUrl("/") }];
   if (meta.path.startsWith("/funkcii/")) {
     breadcrumbs.push({ name: "Возможности", item: absUrl("/funkcii") });
@@ -28,7 +28,7 @@ export function RouteMetadata() {
       <meta name="description" content={meta.description} />
       <link rel="canonical" href={canonical} />
       <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={meta.ogType ?? "website"} />
       <meta property="og:site_name" content="AltaKid" />
       <meta property="og:locale" content="ru_RU" />
       <meta property="og:url" content={canonical} />
