@@ -15,6 +15,7 @@ export default function ParentalControlReviewPage() {
           headline: "Топ-5 приложений для родительского контроля в России в 2026 году",
           mainEntityOfPage: absUrl(parentalControlReviewPath),
           datePublished: "2026-12-10",
+          dateModified: "2026-12-11",
           inLanguage: "ru-RU",
           image: absUrl("/article-images/roditelskiy-kontrol-2026/altakid-family.webp"),
           author: { "@type": "Organization", name: "Команда AltaKid", url: absUrl("/") },

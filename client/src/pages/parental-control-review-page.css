@@ -35,7 +35,7 @@
 .parental-review figcaption { margin-top: .45rem; line-height: 1.4; }
 .parental-review .gallery { max-width: 33rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .parental-review .table-scroll { overflow-x: auto; border: 1px solid hsl(var(--border)); border-radius: 1rem; }
-.parental-review table { border-collapse: collapse; width: 100%; min-width: 90rem; font-size: .875rem; line-height: 1.45; }
+.parental-review table { border-collapse: collapse; width: 100%; min-width: 98rem; font-size: .875rem; line-height: 1.45; }
 .parental-review caption { text-align: left; padding: .85rem 1rem; color: hsl(var(--muted-foreground)); }
 .parental-review :is(th, td) { padding: .75rem; border-top: 1px solid hsl(var(--border)); vertical-align: top; text-align: left; }
 .parental-review th { background: hsl(var(--secondary)); }

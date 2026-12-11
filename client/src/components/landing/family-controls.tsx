@@ -1,4 +1,4 @@
-import { PhoneOff, VideoOff } from "lucide-react";
+import { PhoneOff, VideoOff, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { appScreens } from "@/lib/appScreens";
@@ -11,6 +11,23 @@ const communication = [
 export function FamilyControls() {
   return (
     <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:gap-8">
+      <article className="rounded-3xl border border-primary/15 bg-violet-50 p-6 shadow-sm sm:p-8 md:col-span-2">
+        <h3 className="text-2xl font-heading font-bold text-foreground">Управляйте громкостью звонка на телефоне ребёнка</h3>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-8">
+          <p className="flex gap-3 leading-relaxed text-muted-foreground">
+            <Volume2 className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
+            <span><strong className="text-foreground">После уроков.</strong> Если ребёнок забыл вернуть звук, включите громкость звонка на максимум в AltaKid и позвоните как обычно.</span>
+          </p>
+          <p className="flex gap-3 leading-relaxed text-muted-foreground">
+            <VolumeX className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
+            <span><strong className="text-foreground">Перед уроком.</strong> Проверьте громкость звонка в карточке устройства и при необходимости переведите телефон в беззвучный режим.</span>
+          </p>
+        </div>
+        <p className="mt-4 text-sm text-muted-foreground">Нужна связь с детским Android. На некоторых устройствах потребуется разрешение в разделе «Помощь». Режим «Не беспокоить» может помешать включению звука.</p>
+        <Link to="/funkcii/geolokatsiya" className="mt-3 inline-block font-semibold text-primary hover:underline">
+          Как проверить и изменить громкость
+        </Link>
+      </article>
       <article className="flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-white shadow-sm">
         <div className="p-6 sm:p-8">
           <h3 className="text-2xl font-heading font-bold text-foreground">Блокировка телефона по расписанию</h3>
