@@ -4,6 +4,7 @@ import { ArrowRight, Clock, MapPin, Lock, Eye } from "lucide-react";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { FamilyControls } from "@/components/landing/family-controls";
 import { appScreens } from "@/lib/appScreens";
+import { PARENTAL_CONTROL_REVIEW_PATH } from "@/lib/links";
 
 const items = [
   {
@@ -87,12 +88,19 @@ export function FeaturesTeaser() {
         <div className="mt-10 sm:mt-14">
           <FamilyControls />
         </div>
-        <div className="text-center mt-12">
+        <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-4 text-center">
           <Link
             to="/funkcii"
             className="inline-flex items-center text-primary font-semibold hover:underline underline-offset-4"
           >
             Смотреть все возможности
+            <ArrowRight className="ml-1 w-4 h-4" />
+          </Link>
+          <Link
+            to={PARENTAL_CONTROL_REVIEW_PATH}
+            className="inline-flex items-center text-primary font-semibold hover:underline underline-offset-4"
+          >
+            Сравнить 5 приложений
             <ArrowRight className="ml-1 w-4 h-4" />
           </Link>
         </div>

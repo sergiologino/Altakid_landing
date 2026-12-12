@@ -2,15 +2,16 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { APP_RUSTORE_URL, WEB_PARENT_APP_URL } from "@/lib/links";
+import { APP_RUSTORE_URL, PARENTAL_CONTROL_REVIEW_PATH, WEB_PARENT_APP_URL } from "@/lib/links";
 
 const navLinks: { name: string; to: string }[] = [
   { name: "Возможности", to: "/funkcii" },
   { name: "Как это работает", to: "/kak-eto-rabotaet" },
   { name: "iPhone / веб", to: "/dlya-iphone" },
   { name: "Тарифы", to: "/#tarify" },
+  { name: "Сравнение приложений", to: PARENTAL_CONTROL_REVIEW_PATH },
 ];
 
 export function Navbar() {
@@ -49,7 +50,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-6 lg:gap-8">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.to}
@@ -61,7 +62,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden lg:flex items-center gap-2">
           <Button
             asChild
             variant="ghost"
@@ -83,7 +84,7 @@ export function Navbar() {
         </div>
 
         <Sheet>
-          <SheetTrigger asChild className="md:hidden">
+          <SheetTrigger asChild className="lg:hidden">
             <Button variant="ghost" size="icon" aria-label="Открыть меню">
               <Menu className="w-6 h-6" />
             </Button>
@@ -91,13 +92,11 @@ export function Navbar() {
           <SheetContent>
             <div className="flex flex-col gap-5 mt-10">
               {navLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="text-lg font-medium text-foreground hover:text-primary"
-                >
-                  {link.name}
-                </Link>
+                <SheetClose key={link.to} asChild>
+                  <Link to={link.to} className="text-lg font-medium text-foreground hover:text-primary">
+                    {link.name}
+                  </Link>
+                </SheetClose>
               ))}
               <Button asChild variant="outline" className="w-full mt-2 rounded-full">
                 <a href={WEB_PARENT_APP_URL} target="_blank" rel="noopener noreferrer">

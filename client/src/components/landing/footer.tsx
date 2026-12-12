@@ -4,6 +4,7 @@ import {
   APP_RUSTORE_URL,
   APP_VERSIONS_URL,
   DEVELOPER_NAME,
+  PARENTAL_CONTROL_REVIEW_PATH,
   PRIVACY_POLICY_URL,
   SUPPORT_EMAIL,
   WEB_PARENT_APP_URL,
@@ -49,7 +50,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/stati/roditelskiy-kontrol-2026" className="hover:text-white transition-colors">
+                <Link to={PARENTAL_CONTROL_REVIEW_PATH} className="hover:text-white transition-colors">
                   Сравнение приложений
                 </Link>
               </li>

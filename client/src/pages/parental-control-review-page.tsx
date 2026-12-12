@@ -1,9 +1,8 @@
 import { JsonLd } from "@/components/JsonLd";
+import { PARENTAL_CONTROL_REVIEW_PATH } from "@/lib/links";
 import { absUrl } from "@/lib/siteOrigin";
 import article from "@/content/parental-control-2026.html?raw";
 import "./parental-control-review-page.css";
-
-export const parentalControlReviewPath = "/stati/roditelskiy-kontrol-2026";
 
 export default function ParentalControlReviewPage() {
   return (
@@ -13,7 +12,7 @@ export default function ParentalControlReviewPage() {
           "@context": "https://schema.org",
           "@type": "Article",
           headline: "Топ-5 приложений для родительского контроля в России в 2026 году",
-          mainEntityOfPage: absUrl(parentalControlReviewPath),
+          mainEntityOfPage: absUrl(PARENTAL_CONTROL_REVIEW_PATH),
           datePublished: "2026-12-10",
           dateModified: "2026-12-11",
           inLanguage: "ru-RU",

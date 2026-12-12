@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import parentScreen from "@assets/parent_screen_1763735332930.png";
-import { APP_RUSTORE_URL, TRIAL_DAYS } from "@/lib/links";
+import { APP_RUSTORE_URL, TRIAL_DAYS, WEB_PARENT_APP_URL } from "@/lib/links";
 
 export function Hero() {
   return (
@@ -61,14 +61,17 @@ export function Hero() {
 
             <div className="flex flex-col gap-2 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
                 <span>
-                  {TRIAL_DAYS} дней полного доступа — проверка, что гаджет совместим и все функции работают
+                  {TRIAL_DAYS} дней полного доступа, чтобы проверить совместимость телефона и попробовать все функции. Затем можно выбрать тариф в кабинете.
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Приложение в RuStore; далее — тариф (условия в кабинете)</span>
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+                <span>
+                  Приложение в <a href={APP_RUSTORE_URL} className="underline underline-offset-2 hover:text-primary">RuStore</a> или веб-версия на{" "}
+                  <a href={WEB_PARENT_APP_URL} className="underline underline-offset-2 hover:text-primary">web.altakid.ru</a>
+                </span>
               </div>
             </div>
           </motion.div>
